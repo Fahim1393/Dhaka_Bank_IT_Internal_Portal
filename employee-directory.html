@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Directory - DHAKA BANK PLC</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .directory-page {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .directory-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eaeaea;
+        }
+        
+        .directory-header h2 {
+            color: #003366;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0;
+        }
+        
+        .print-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .print-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            text-decoration: none;
+        }
+        
+        .print-btn:hover {
+            background: #218838;
+        }
+        
+        .department-navigation {
+            margin-bottom: 25px;
+        }
+        
+        .dept-nav-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .dept-nav-btn {
+            padding: 10px 25px;
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .dept-nav-btn.active {
+            background: #003366;
+            color: white;
+            border-color: #003366;
+        }
+        
+        .dept-nav-btn:hover:not(.active) {
+            background: #e9ecef;
+        }
+        
+        .department-section {
+            margin-bottom: 40px;
+        }
+        
+        .department-title {
+            color: #003366;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #003366;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .department-title i {
+            font-size: 24px;
+        }
+        
+        .employee-count {
+            background: #00509e;
+            color: white;
+            padding: 3px 12px;
+            border-radius: 15px;
+            font-size: 14px;
+            margin-left: auto;
+        }
+        
+        .dept-actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .dept-action-btn {
+            background: #17a2b8;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+        
+        .dept-action-btn:hover {
+            background: #138496;
+        }
+        
+        .dept-action-btn.print-dept {
+            background: #28a745;
+        }
+        
+        .dept-action-btn.print-dept:hover {
+            background: #218838;
+        }
+        
+        /* Print specific styles */
+        @media print {
+            .print-hide {
+                display: none !important;
+            }
+            
+            .department-table {
+                break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+            
+            .dept-action-btn {
+                display: none;
+            }
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .directory-header {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+            
+            .print-buttons {
+                width: 100%;
+                justify-content: flex-start;
+            }
+            
+            .dept-nav-buttons {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <h1 class="bank-title">DHAKA BANK PLC - IT DIVISION</h1>
+            <nav class="main-nav">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li class="nav-item active"><a href="employee-directory.html"><i class="fas fa-address-book"></i> Employee Directory</a></li>
+                    <li class="nav-item"><a href="notice.html"><i class="fas fa-sticky-note"></i> Notice</a></li>
+                    <li class="nav-item"><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+                    <li class="nav-item login" id="loginStatus">
+                        <a href="login.html" id="loginLink">
+                            <i class="fas fa-sign-in-alt"></i> <span id="loginText">Log In</span>
+                        </a>
+                        <div class="user-info" id="userInfo" style="display: none;">
+                            <span id="userName"></span> (<span id="userRole"></span>)
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <div class="directory-page">
+                <div class="directory-header">
+                    <h2><i class="fas fa-address-book"></i> Employee Directory - IT Division</h2>
+                    <div class="print-buttons print-hide">
+                        <button class="print-btn" onclick="printAllDepartments()">
+                            <i class="fas fa-print"></i> Print All Departments
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="department-navigation print-hide">
+                    <h3>Quick Navigation</h3>
+                    <div class="dept-nav-buttons">
+                        <button class="dept-nav-btn active" onclick="showAllDepartments()">
+                            <i class="fas fa-th-list"></i> All Departments
+                        </button>
+                        <button class="dept-nav-btn" onclick="scrollToDepartment('software')">
+                            <i class="fas fa-laptop-code"></i> Software Development
+                        </button>
+                        <button class="dept-nav-btn" onclick="scrollToDepartment('security')">
+                            <i class="fas fa-shield-alt"></i> Cyber Security
+                        </button>
+                        <button class="dept-nav-btn" onclick="scrollToDepartment('network')">
+                            <i class="fas fa-network-wired"></i> Network
+                        </button>
+                        <button class="dept-nav-btn" onclick="scrollToDepartment('database')">
+                            <i class="fas fa-database"></i> Database
+                        </button>
+                        <button class="dept-nav-btn" onclick="scrollToDepartment('help')">
+                            <i class="fas fa-headset"></i> IT Help Desk
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="departmentSections">
+                    <!-- Department sections will be loaded here -->
+                    <div class="loading">
+                        <i class="fas fa-spinner fa-spin"></i> Loading employee directory...
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>DHAKA BANK PLC - IT DIVISION © 2026. All rights reserved.</p>
+            <p class="footer-info">Designed by Fahim <span id="footerUserInfo"></span></p>
+        </footer>
+    </div>
+
+    <!-- Contact Modal -->
+    <div class="modal" id="contactModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-user"></i> Employee Contact Details</h2>
+                <button class="close-btn" onclick="closeModal('contactModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="contact-info" id="contactInfo">
+                    <!-- Contact details will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // IT Division Departments
+        const itDepartments = [
+            {
+                id: 'software',
+                name: 'Software Development',
+                icon: 'fas fa-laptop-code',
+                color: '#003366',
+                description: 'Responsible for developing and maintaining banking software applications'
+            },
+            {
+                id: 'security',
+                name: 'Cyber Security',
+                icon: 'fas fa-shield-alt',
+                color: '#28a745',
+                description: 'Ensures security of IT systems and protects against cyber threats'
+            },
+            {
+                id: 'network',
+                name: 'Network',
+                icon: 'fas fa-network-wired',
+                color: '#17a2b8',
+                description: 'Manages network infrastructure and connectivity'
+            },
+            {
+                id: 'database',
+                name: 'Database',
+                icon: 'fas fa-database',
+                color: '#ffc107',
+                description: 'Manages database systems and data integrity'
+            },
+            {
+                id: 'help',
+                name: 'IT Help Desk',
+                icon: 'fas fa-headset',
+                color: '#dc3545',
+                description: 'Provides technical support to bank employees'
+            }
+        ];
+
+        // Employee data for IT Division
+        const employeeData = [
+            // Software Development Department
+            {
+                id: "DBL-IT-SD-001",
+                name: "John Smith",
+                position: "Senior Software Engineer",
+                department: "Software Development",
+                deptId: "software",
+                email: "john.smith@dhakabank.com",
+                extension: "101",
+                phone: "+880-2-9560101",
+                joinDate: "2020-05-15",
+                skills: ["Java", "Spring Boot", "React", "Microservices"]
+            },
+            {
+                id: "DBL-IT-SD-002",
+                name: "Sarah Johnson",
+                position: "Frontend Developer",
+                department: "Software Development",
+                deptId: "software",
+                email: "sarah.j@dhakabank.com",
+                extension: "102",
+                phone: "+880-2-9560102",
+                joinDate: "2021-03-10",
+                skills: ["React", "TypeScript", "HTML/CSS", "UI/UX"]
+            },
+            {
+                id: "DBL-IT-SD-003",
+                name: "Michael Chen",
+                position: "Backend Developer",
+                department: "Software Development",
+                deptId: "software",
+                email: "michael.c@dhakabank.com",
+                extension: "103",
+                phone: "+880-2-9560103",
+                joinDate: "2019-11-22",
+                skills: ["Python", "Django", "PostgreSQL", "Docker"]
+            },
+            {
+                id: "DBL-IT-SD-004",
+                name: "Emma Wilson",
+                position: "Mobile App Developer",
+                department: "Software Development",
+                deptId: "software",
+                email: "emma.w@dhakabank.com",
+                extension: "104",
+                phone: "+880-2-9560104",
+                joinDate: "2022-01-30",
+                skills: ["Flutter", "Dart", "Android", "iOS"]
+            },
+            {
+                id: "DBL-IT-SD-005",
+                name: "David Lee",
+                position: "DevOps Engineer",
+                department: "Software Development",
+                deptId: "software",
+                email: "david.l@dhakabank.com",
+                extension: "105",
+                phone: "+880-2-9560105",
+                joinDate: "2020-08-14",
+                skills: ["AWS", "Kubernetes", "Jenkins", "CI/CD"]
+            },
+            
+            // Cyber Security Department
+            {
+                id: "DBL-IT-CS-001",
+                name: "Robert Davis",
+                position: "Security Analyst",
+                department: "Cyber Security",
+                deptId: "security",
+                email: "robert.d@dhakabank.com",
+                extension: "201",
+                phone: "+880-2-9560201",
+                joinDate: "2018-06-20",
+                skills: ["SIEM", "Firewall", "Penetration Testing", "SOC"]
+            },
+            {
+                id: "DBL-IT-CS-002",
+                name: "Lisa Brown",
+                position: "Security Engineer",
+                department: "Cyber Security",
+                deptId: "security",
+                email: "lisa.b@dhakabank.com",
+                extension: "202",
+                phone: "+880-2-9560202",
+                joinDate: "2019-09-15",
+                skills: ["Network Security", "Encryption", "IDS/IPS", "VPN"]
+            },
+            {
+                id: "DBL-IT-CS-003",
+                name: "Thomas Miller",
+                position: "Threat Intelligence Analyst",
+                department: "Cyber Security",
+                deptId: "security",
+                email: "thomas.m@dhakabank.com",
+                extension: "203",
+                phone: "+880-2-9560203",
+                joinDate: "2021-02-28",
+                skills: ["Threat Hunting", "Malware Analysis", "Forensics", "Incident Response"]
+            },
+            
+            // Network Department
+            {
+                id: "DBL-IT-NW-001",
+                name: "William Taylor",
+                position: "Network Administrator",
+                department: "Network",
+                deptId: "network",
+                email: "william.t@dhakabank.com",
+                extension: "301",
+                phone: "+880-2-9560301",
+                joinDate: "2017-04-12",
+                skills: ["Cisco", "Routing", "Switching", "LAN/WAN"]
+            },
+            {
+                id: "DBL-IT-NW-002",
+                name: "Maria Garcia",
+                position: "Network Engineer",
+                department: "Network",
+                deptId: "network",
+                email: "maria.g@dhakabank.com",
+                extension: "302",
+                phone: "+880-2-9560302",
+                joinDate: "2020-10-05",
+                skills: ["Wireless", "VoIP", "SD-WAN", "Network Monitoring"]
+            },
+            {
+                id: "DBL-IT-NW-003",
+                name: "James Wilson",
+                position: "System Administrator",
+                department: "Network",
+                deptId: "network",
+                email: "james.w@dhakabank.com",
+                extension: "303",
+                phone: "+880-2-9560303",
+                joinDate: "2019-07-18",
+                skills: ["Windows Server", "Linux", "Active Directory", "Virtualization"]
+            },
+            
+            // Database Department
+            {
+                id: "DBL-IT-DB-001",
+                name: "Jennifer White",
+                position: "Database Administrator",
+                department: "Database",
+                deptId: "database",
+                email: "jennifer.w@dhakabank.com",
+                extension: "401",
+                phone: "+880-2-9560401",
+                joinDate: "2016-12-01",
+                skills: ["Oracle", "SQL Server", "MySQL", "Backup/Recovery"]
+            },
+            {
+                id: "DBL-IT-DB-002",
+                name: "Richard Moore",
+                position: "Database Developer",
+                department: "Database",
+                deptId: "database",
+                email: "richard.m@dhakabank.com",
+                extension: "402",
+                phone: "+880-2-9560402",
+                joinDate: "2021-05-22",
+                skills: ["PL/SQL", "T-SQL", "Data Modeling", "ETL"]
+            },
+            {
+                id: "DBL-IT-DB-003",
+                name: "Patricia Clark",
+                position: "Data Analyst",
+                department: "Database",
+                deptId: "database",
+                email: "patricia.c@dhakabank.com",
+                extension: "403",
+                phone: "+880-2-9560403",
+                joinDate: "2022-03-10",
+                skills: ["Power BI", "SQL", "Data Visualization", "Reporting"]
+            },
+            
+            // IT Help Desk Department
+            {
+                id: "DBL-IT-HD-001",
+                name: "Charles Lewis",
+                position: "IT Support Specialist",
+                department: "IT Help Desk",
+                deptId: "help",
+                email: "charles.l@dhakabank.com",
+                extension: "501",
+                phone: "+880-2-9560501",
+                joinDate: "2021-08-25",
+                skills: ["Hardware Support", "Windows 10/11", "Office 365", "Troubleshooting"]
+            },
+            {
+                id: "DBL-IT-HD-002",
+                name: "Susan Walker",
+                position: "Help Desk Technician",
+                department: "IT Help Desk",
+                deptId: "help",
+                email: "susan.w@dhakabank.com",
+                extension: "502",
+                phone: "+880-2-9560502",
+                joinDate: "2022-01-15",
+                skills: ["Ticketing System", "Remote Support", "Printer Support", "Basic Networking"]
+            },
+            {
+                id: "DBL-IT-HD-003",
+                name: "Joseph Hall",
+                position: "IT Support Manager",
+                department: "IT Help Desk",
+                deptId: "help",
+                email: "joseph.h@dhakabank.com",
+                extension: "503",
+                phone: "+880-2-9560503",
+                joinDate: "2018-11-05",
+                skills: ["Team Management", "Service Desk", "ITIL", "Vendor Management"]
+            },
+            {
+                id: "DBL-IT-HD-004",
+                name: "Karen Allen",
+                position: "IT Support Assistant",
+                department: "IT Help Desk",
+                deptId: "help",
+                email: "karen.a@dhakabank.com",
+                extension: "504",
+                phone: "+880-2-9560504",
+                joinDate: "2023-02-20",
+                skills: ["Software Installation", "Account Management", "Email Support", "Documentation"]
+            }
+        ];
+
+        // Load employee directory on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateDateTime();
+            setInterval(updateDateTime, 60000);
+            updateLoginStatus();
+            loadEmployeeDirectory();
+        });
+
+        function updateDateTime() {
+            const now = new Date();
+            const datetimeElements = document.querySelectorAll('.datetime');
+            
+            datetimeElements.forEach(element => {
+                const formattedDate = now.getDate().toString().padStart(2, '0') + '.' + 
+                                      (now.getMonth() + 1).toString().padStart(2, '0') + '.' + 
+                                      now.getFullYear();
+                const timeString = now.toLocaleTimeString('en-US', {
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    hour12: true
+                }).toUpperCase();
+                const formattedTime = timeString.replace(':', '.').replace(' ', '');
+                const dayName = now.toLocaleDateString('en-US', { weekday: 'long' });
+                
+                element.textContent = `${formattedTime} ${dayName} ${formattedDate}`;
+            });
+        }
+
+        function updateLoginStatus() {
+            const currentUser = JSON.parse(sessionStorage.getItem('currentUser'));
+            const loginText = document.getElementById('loginText');
+            const userInfo = document.getElementById('userInfo');
+            const userName = document.getElementById('userName');
+            const userRole = document.getElementById('userRole');
+            const footerUserInfo = document.getElementById('footerUserInfo');
+            
+            if (currentUser) {
+                loginText.textContent = currentUser.name;
+                userName.textContent = currentUser.name;
+                userRole.textContent = currentUser.role;
+                userInfo.style.display = 'block';
+                footerUserInfo.textContent = ` | ${currentUser.name} (${currentUser.role})`;
+                
+                // Update logout link
+                const loginLink = document.getElementById('loginLink');
+                if (loginLink) {
+                    loginLink.href = '#';
+                    loginLink.onclick = function() {
+                        sessionStorage.removeItem('currentUser');
+                        window.location.href = 'index.html';
+                        return false;
+                    };
+                    loginLink.innerHTML = '<i class="fas fa-sign-out-alt"></i> Logout';
+                }
+            } else {
+                loginText.textContent = 'Log In';
+                userInfo.style.display = 'none';
+                footerUserInfo.textContent = '';
+                
+                const loginLink = document.getElementById('loginLink');
+                if (loginLink) {
+                    loginLink.href = 'login.html';
+                    loginLink.onclick = null;
+                    loginLink.innerHTML = '<i class="fas fa-sign-in-alt"></i> Log In';
+                }
+            }
+        }
+
+        function loadEmployeeDirectory() {
+            const departmentSections = document.getElementById('departmentSections');
+            
+            if (!departmentSections) return;
+            
+            departmentSections.innerHTML = '';
+            
+            // Generate department sections
+            itDepartments.forEach(dept => {
+                // Filter employees for this department
+                const deptEmployees = employeeData.filter(emp => emp.deptId === dept.id);
+                
+                const departmentSection = document.createElement('div');
+                departmentSection.className = 'department-section';
+                departmentSection.id = `dept-${dept.id}`;
+                
+                departmentSection.innerHTML = `
+                    <div class="department-title">
+                        <i class="${dept.icon}"></i>
+                        <span>${dept.name}</span>
+                        <span class="employee-count">${deptEmployees.length} employees</span>
+                    </div>
+                    
+                    <div class="dept-actions print-hide">
+                        <button class="dept-action-btn print-dept" onclick="printDepartment('${dept.id}')">
+                            <i class="fas fa-print"></i> Print Department
+                        </button>
+                    </div>
+                    
+                    <div class="dept-description">
+                        <p>${dept.description}</p>
+                    </div>
+                    
+                    <table class="department-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Employee</th>
+                                <th>Position</th>
+                                <th>Contact</th>
+                                <th>Join Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${deptEmployees.map(emp => `
+                                <tr>
+                                    <td>${emp.id}</td>
+                                    <td>
+                                        <div style="display: flex; align-items: center; gap: 10px;">
+                                            <div class="employee-avatar-small" style="background: ${dept.color}">
+                                                ${emp.name.split(' ').map(n => n[0]).join('')}
+                                            </div>
+                                            <div>
+                                                <strong>${emp.name}</strong>
+                                                <div style="font-size: 12px; color: #666;">${emp.department}</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>${emp.position}</td>
+                                    <td>
+                                        <div style="font-size: 14px;">
+                                            <div><i class="fas fa-envelope"></i> ${emp.email}</div>
+                                            <div><i class="fas fa-phone"></i> Ext: ${emp.extension}</div>
+                                        </div>
+                                    </td>
+                                    <td>${new Date(emp.joinDate).toLocaleDateString()}</td>
+                                    <td class="action-cell">
+                                        <button class="table-btn view" onclick="showContactDetails(${JSON.stringify(emp).replace(/"/g, '&quot;')})">
+                                            <i class="fas fa-eye"></i> Details
+                                        </button>
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                `;
+                
+                departmentSections.appendChild(departmentSection);
+            });
+        }
+
+        function showAllDepartments() {
+            // Remove active class from all buttons
+            document.querySelectorAll('.dept-nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            // Add active to "All Departments"
+            document.querySelector('.dept-nav-btn').classList.add('active');
+            
+            // Show all department sections
+            document.querySelectorAll('.department-section').forEach(section => {
+                section.style.display = 'block';
+            });
+        }
+
+        function scrollToDepartment(deptId) {
+            // Remove active class from all buttons
+            document.querySelectorAll('.dept-nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            // Add active to clicked button
+            event.target.classList.add('active');
+            
+            // Show only selected department
+            document.querySelectorAll('.department-section').forEach(section => {
+                section.style.display = 'none';
+            });
+            
+            const targetSection = document.getElementById(`dept-${deptId}`);
+            if (targetSection) {
+                targetSection.style.display = 'block';
+                targetSection.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function showContactDetails(employee) {
+            const modal = document.getElementById('contactModal');
+            const contactInfo = document.getElementById('contactInfo');
+            
+            contactInfo.innerHTML = `
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <div style="width: 100px; height: 100px; background: #003366; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; font-size: 36px; font-weight: bold;">
+                        ${employee.name.split(' ').map(n => n[0]).join('')}
+                    </div>
+                    <h3>${employee.name}</h3>
+                    <p style="color: #666; margin-bottom: 10px;">${employee.position}</p>
+                </div>
+                
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 8px;">
+                    <div style="margin-bottom: 15px;">
+                        <h4 style="color: #003366; margin-bottom: 10px;">Employee Information</h4>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+                        <div style="background: white; padding: 15px; border-radius: 6px; border-left: 4px solid #003366;">
+                            <div style="font-size: 12px; color: #666; margin-bottom: 5px;">Employee ID</div>
+                            <div style="font-weight: 500;">${employee.id}</div>
+                        </div>
+                        
+                        <div style="background: white; padding: 15px; border-radius: 6px; border-left: 4px solid #28a745;">
+                            <div style="font-size: 12px; color: #666; margin-bottom: 5px;">Department</div>
+                            <div style="font-weight: 500;">${employee.department}</div>
+                        </div>
+                        
+                        <div style="background: white; padding: 15px; border-radius: 6px; border-left: 4px solid #17a2b8;">
+                            <div style="font-size: 12px; color: #666; margin-bottom: 5px;">Join Date</div>
+                            <div style="font-weight: 500;">${new Date(employee.joinDate).toLocaleDateString()}</div>
+                        </div>
+                        
+                        <div style="background: white; padding: 15px; border-radius: 6px; border-left: 4px solid #ffc107;">
+                            <div style="font-size: 12px; color: #666; margin-bottom: 5px;">Extension</div>
+                            <div style="font-weight: 500;">${employee.extension}</div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-bottom: 20px;">
+                        <h5 style="color: #003366; margin-bottom: 10px;">Skills/Expertise</h5>
+                        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                            ${employee.skills ? employee.skills.map(skill => `
+                                <span style="background: #e9ecef; padding: 5px 12px; border-radius: 15px; font-size: 13px; color: #495057;">
+                                    ${skill}
+                                </span>
+                            `).join('') : '<span style="color: #666;">No skills listed</span>'}
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h5 style="color: #003366; margin-bottom: 10px;">Contact Information</h5>
+                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px; padding: 12px; background: white; border-radius: 6px;">
+                            <i class="fas fa-envelope" style="color: #003366;"></i>
+                            <div>
+                                <div style="font-size: 12px; color: #666;">Email</div>
+                                <a href="mailto:${employee.email}" style="color: #003366; text-decoration: none;">${employee.email}</a>
+                            </div>
+                        </div>
+                        
+                        <div style="display: flex; align-items: center; gap: 10px; padding: 12px; background: white; border-radius: 6px;">
+                            <i class="fas fa-phone" style="color: #003366;"></i>
+                            <div>
+                                <div style="font-size: 12px; color: #666;">Direct Line</div>
+                                <a href="tel:${employee.phone}" style="color: #003366; text-decoration: none;">${employee.phone}</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 20px; text-align: center;">
+                    <button onclick="printEmployeeCard(${JSON.stringify(employee).replace(/"/g, '&quot;')})" style="background: #003366; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer;">
+                        <i class="fas fa-print"></i> Print Employee Card
+                    </button>
+                </div>
+            `;
+            
+            modal.style.display = 'flex';
+        }
+
+        function printDepartment(deptId) {
+            const dept = itDepartments.find(d => d.id === deptId);
+            const deptEmployees = employeeData.filter(emp => emp.deptId === deptId);
+            
+            if (!dept || deptEmployees.length === 0) {
+                alert('No employees found for this department');
+                return;
+            }
+            
+            // Create print window
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(`
+                <html>
+                    <head>
+                        <title>${dept.name} - Dhaka Bank IT Division</title>
+                        <style>
+                            body { font-family: Arial, sans-serif; margin: 40px; }
+                            h1 { color: #003366; border-bottom: 2px solid #003366; padding-bottom: 10px; }
+                            .header { text-align: center; margin-bottom: 30px; }
+                            .logo { font-size: 24px; font-weight: bold; color: #003366; }
+                            .print-date { color: #666; margin-bottom: 20px; }
+                            .dept-info { background: #f8f9fa; padding: 15px; border-radius: 6px; margin-bottom: 20px; }
+                            table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+                            th { background: #003366; color: white; padding: 12px; text-align: left; }
+                            td { padding: 10px; border-bottom: 1px solid #ddd; }
+                            tr:hover { background: #f5f5f5; }
+                            .footer { margin-top: 30px; text-align: center; color: #666; font-size: 12px; border-top: 1px solid #ddd; padding-top: 20px; }
+                        </style>
+                    </head>
+                    <body>
+                        <div class="header">
+                            <div class="logo">DHAKA BANK PLC</div>
+                            <h1>IT DIVISION - ${dept.name}</h1>
+                            <div class="print-date">Printed on: ${new Date().toLocaleString()}</div>
+                        </div>
+                        
+                        <div class="dept-info">
+                            <p><strong>Description:</strong> ${dept.description}</p>
+                            <p><strong>Total Employees:</strong> ${deptEmployees.length}</p>
+                        </div>
+                        
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Position</th>
+                                    <th>Email</th>
+                                    <th>Extension</th>
+                                    <th>Join Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${deptEmployees.map(emp => `
+                                    <tr>
+                                        <td>${emp.id}</td>
+                                        <td>${emp.name}</td>
+                                        <td>${emp.position}</td>
+                                        <td>${emp.email}</td>
+                                        <td>${emp.extension}</td>
+                                        <td>${new Date(emp.joinDate).toLocaleDateString()}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                        
+                        <div class="footer">
+                            <p>DHAKA BANK PLC - IT DIVISION © ${new Date().getFullYear()}</p>
+                            <p>Confidential - For Internal Use Only</p>
+                        </div>
+                    </body>
+                </html>
+            `);
+            
+            printWindow.document.close();
+            setTimeout(() => {
+                printWindow.print();
+            }, 500);
+        }
+
+        function printAllDepartments() {
+            // Create print window
+            const printWindow = window.open('', '_blank');
+            let printContent = '';
+            
+            itDepartments.forEach(dept => {
+                const deptEmployees = employeeData.filter(emp => emp.deptId === dept.id);
+                
+                printContent += `
+                    <div style="page-break-before: always; margin-top: 40px;">
+                        <h2 style="color: #003366; border-bottom: 2px solid #003366; padding-bottom: 10px;">
+                            ${dept.name} (${deptEmployees.length} employees)
+                        </h2>
+                        <p style="color: #666; margin-bottom: 15px;">${dept.description}</p>
+                        
+                        <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+                            <thead>
+                                <tr>
+                                    <th style="background: #003366; color: white; padding: 10px; text-align: left;">ID</th>
+                                    <th style="background: #003366; color: white; padding: 10px; text-align: left;">Name</th>
+                                    <th style="background: #003366; color: white; padding: 10px; text-align: left;">Position</th>
+                                    <th style="background: #003366; color: white; padding: 10px; text-align: left;">Email</th>
+                                    <th style="background: #003366; color: white; padding: 10px; text-align: left;">Extension</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${deptEmployees.map(emp => `
+                                    <tr>
+                                        <td style="padding: 8px; border-bottom: 1px solid #ddd;">${emp.id}</td>
+                                        <td style="padding: 8px; border-bottom: 1px solid #ddd;">${emp.name}</td>
+                                        <td style="padding: 8px; border-bottom: 1px solid #ddd;">${emp.position}</td>
+                                        <td style="padding: 8px; border-bottom: 1px solid #ddd;">${emp.email}</td>
+                                        <td style="padding: 8px; border-bottom: 1px solid #ddd;">${emp.extension}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+            });
+            
+            printWindow.document.write(`
+                <html>
+                    <head>
+                        <title>IT Division Employee Directory - Dhaka Bank</title>
+                        <style>
+                            body { font-family: Arial, sans-serif; margin: 40px; }
+                            .header { text-align: center; margin-bottom: 30px; }
+                            .logo { font-size: 24px; font-weight: bold; color: #003366; }
+                            .print-date { color: #666; margin-bottom: 20px; }
+                            .footer { margin-top: 30px; text-align: center; color: #666; font-size: 12px; border-top: 1px solid #ddd; padding-top: 20px; }
+                        </style>
+                    </head>
+                    <body>
+                        <div class="header">
+                            <div class="logo">DHAKA BANK PLC</div>
+                            <h1 style="color: #003366; border-bottom: 2px solid #003366; padding-bottom: 10px;">
+                                IT DIVISION - EMPLOYEE DIRECTORY
+                            </h1>
+                            <div class="print-date">Printed on: ${new Date().toLocaleString()}</div>
+                            <div style="color: #666; margin-bottom: 20px;">
+                                Total Employees: ${employeeData.length} | Departments: ${itDepartments.length}
+                            </div>
+                        </div>
+                        
+                        ${printContent}
+                        
+                        <div class="footer">
+                            <p>DHAKA BANK PLC - IT DIVISION © ${new Date().getFullYear()}</p>
+                            <p>Confidential - For Internal Use Only</p>
+                        </div>
+                    </body>
+                </html>
+            `);
+            
+            printWindow.document.close();
+            setTimeout(() => {
+                printWindow.print();
+            }, 500);
+        }
+
+        function printEmployeeCard(employee) {
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(`
+                <html>
+                    <head>
+                        <title>Employee Card - ${employee.name}</title>
+                        <style>
+                            body { font-family: Arial, sans-serif; margin: 40px; }
+                            .employee-card { width: 400px; margin: 0 auto; border: 2px solid #003366; border-radius: 10px; padding: 20px; }
+                            .card-header { background: #003366; color: white; padding: 15px; text-align: center; border-radius: 8px 8px 0 0; margin: -20px -20px 20px -20px; }
+                            .avatar { width: 80px; height: 80px; background: #003366; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: bold; margin: 0 auto 15px; }
+                            .contact-info { margin-top: 20px; }
+                            .contact-item { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; padding: 10px; background: #f8f9fa; border-radius: 6px; }
+                            .skills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 15px; }
+                            .skill-tag { background: #e9ecef; padding: 3px 8px; border-radius: 12px; font-size: 12px; }
+                        </style>
+                    </head>
+                    <body>
+                        <div class="employee-card">
+                            <div class="card-header">
+                                <h2 style="margin: 0;">DHAKA BANK PLC</h2>
+                                <p style="margin: 5px 0 0; font-size: 14px;">IT DIVISION</p>
+                            </div>
+                            
+                            <div class="avatar">
+                                ${employee.name.split(' ').map(n => n[0]).join('')}
+                            </div>
+                            
+                            <h3 style="text-align: center; color: #003366; margin-bottom: 5px;">${employee.name}</h3>
+                            <p style="text-align: center; color: #666; margin-bottom: 20px;">${employee.position}</p>
+                            
+                            <div style="background: #f8f9fa; padding: 15px; border-radius: 6px; margin-bottom: 20px;">
+                                <p><strong>Employee ID:</strong> ${employee.id}</p>
+                                <p><strong>Department:</strong> ${employee.department}</p>
+                                <p><strong>Join Date:</strong> ${new Date(employee.joinDate).toLocaleDateString()}</p>
+                            </div>
+                            
+                            <div class="contact-info">
+                                <div class="contact-item">
+                                    <i class="fas fa-envelope"></i>
+                                    <span>${employee.email}</span>
+                                </div>
+                                <div class="contact-item">
+                                    <i class="fas fa-phone"></i>
+                                    <span>${employee.phone} (Ext: ${employee.extension})</span>
+                                </div>
+                            </div>
+                            
+                            ${employee.skills ? `
+                                <div style="margin-top: 20px;">
+                                    <p><strong>Skills:</strong></p>
+                                    <div class="skills">
+                                        ${employee.skills.map(skill => `
+                                            <span class="skill-tag">${skill}</span>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                            ` : ''}
+                            
+                            <div style="text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid #ddd; color: #666; font-size: 12px;">
+                                <p>Printed on: ${new Date().toLocaleDateString()}</p>
+                            </div>
+                        </div>
+                    </body>
+                </html>
+            `);
+            
+            printWindow.document.close();
+            setTimeout(() => {
+                printWindow.print();
+            }, 500);
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Make functions available globally
+        window.showAllDepartments = showAllDepartments;
+        window.scrollToDepartment = scrollToDepartment;
+        window.showContactDetails = showContactDetails;
+        window.printDepartment = printDepartment;
+        window.printAllDepartments = printAllDepartments;
+        window.printEmployeeCard = printEmployeeCard;
+        window.closeModal = closeModal;
+    </script>
+</body>
+</html>

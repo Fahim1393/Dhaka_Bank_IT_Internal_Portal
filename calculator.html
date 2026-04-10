@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator - DHAKA BANK PLC</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Calculator-specific styles */
+        .calculator-page {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .calculator-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eaeaea;
+        }
+        
+        .calculator-header h2 {
+            color: #003366;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0;
+        }
+        
+        .back-btn {
+            background: #6c757d;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 4px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.3s;
+        }
+        
+        .back-btn:hover {
+            background: #5a6268;
+            color: white;
+            text-decoration: none;
+        }
+        
+        .calculator-container {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .calculator-main {
+            flex: 2;
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .calculator-features {
+            flex: 1;
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .calculator-display {
+            margin-bottom: 25px;
+        }
+        
+        .calculator-display input {
+            width: 100%;
+            height: 80px;
+            padding: 15px 20px;
+            font-size: 32px;
+            font-weight: 300;
+            text-align: right;
+            border: 2px solid #e1e5eb;
+            border-radius: 8px;
+            background: #f8f9fa;
+            color: #003366;
+            outline: none;
+            transition: border-color 0.3s;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .calculator-display input:focus {
+            border-color: #003366;
+        }
+        
+        .calculator-buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+        
+        .calc-btn {
+            height: 70px;
+            border: none;
+            border-radius: 8px;
+            font-size: 22px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: #f8f9fa;
+            color: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .calc-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .calc-btn:active {
+            transform: translateY(0);
+        }
+        
+        .calc-btn.operator {
+            background: #003366;
+            color: white;
+        }
+        
+        .calc-btn.operator:hover {
+            background: #00509e;
+        }
+        
+        .calc-btn.equals {
+            background: #28a745;
+            color: white;
+            font-size: 26px;
+        }
+        
+        .calc-btn.equals:hover {
+            background: #218838;
+        }
+        
+        .calc-btn.clear {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .calc-btn.clear:hover {
+            background: #c82333;
+        }
+        
+        .calc-btn.clear-all {
+            background: #ffc107;
+            color: #212529;
+        }
+        
+        .calc-btn.clear-all:hover {
+            background: #e0a800;
+        }
+        
+        .feature-buttons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .feature-btn {
+            padding: 15px;
+            background: #17a2b8;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: background 0.3s;
+        }
+        
+        .feature-btn:hover {
+            background: #138496;
+        }
+        
+        .memory-functions {
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #eaeaea;
+        }
+        
+        .memory-functions h4 {
+            color: #003366;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .memory-buttons {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .memory-btn {
+            padding: 10px;
+            background: #6c757d;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-size: 14px;
+        }
+        
+        .memory-btn:hover {
+            background: #5a6268;
+        }
+        
+        .memory-status {
+            text-align: center;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            border: 1px solid #e1e5eb;
+            font-family: monospace;
+        }
+        
+        .calculator-history {
+            margin-bottom: 20px;
+        }
+        
+        .calculator-history h4 {
+            color: #003366;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .history-list {
+            max-height: 200px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            border: 1px solid #e1e5eb;
+        }
+        
+        .history-item {
+            padding: 8px 12px;
+            margin-bottom: 8px;
+            background: white;
+            border-radius: 4px;
+            border-left: 3px solid #003366;
+            font-size: 14px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .history-calculation {
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 3px;
+        }
+        
+        .history-time {
+            font-size: 12px;
+            color: #666;
+            text-align: right;
+        }
+        
+        .clear-history-btn {
+            width: 100%;
+            padding: 12px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: background 0.3s;
+        }
+        
+        .clear-history-btn:hover {
+            background: #c82333;
+        }
+        
+        .calculator-help {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .calculator-help h3 {
+            color: #003366;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .calculator-help ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .calculator-help li {
+            padding: 10px 15px;
+            margin-bottom: 8px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            border-left: 4px solid #003366;
+            position: relative;
+            padding-left: 40px;
+        }
+        
+        .calculator-help li:before {
+            content: "✓";
+            position: absolute;
+            left: 15px;
+            color: #28a745;
+            font-weight: bold;
+        }
+        
+        /* Responsive design */
+        @media (max-width: 992px) {
+            .calculator-container {
+                flex-direction: column;
+            }
+            
+            .calculator-buttons {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .calc-btn {
+                height: 60px;
+                font-size: 20px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .calculator-buttons {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 10px;
+            }
+            
+            .calc-btn {
+                height: 55px;
+                font-size: 18px;
+            }
+            
+            .feature-buttons {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .memory-buttons {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <h1 class="bank-title">DHAKA BANK PLC - IT DIVISION</h1>
+            <nav class="main-nav">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li class="nav-item"><a href="employee-directory.html"><i class="fas fa-address-book"></i> Employee Directory</a></li>
+                    <li class="nav-item"><a href="notice.html"><i class="fas fa-sticky-note"></i> Notice</a></li>
+                    <li class="nav-item"><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+                    <li class="nav-item login"><a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> <span id="logoutText">Logout</span></a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <div class="calculator-page">
+                <div class="calculator-header">
+                    <h2><i class="fas fa-calculator"></i> Calculator</h2>
+                    <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Home</a>
+                </div>
+                
+                <div class="calculator-container">
+                    <div class="calculator-main">
+                        <div class="calculator-display">
+                            <input type="text" id="calcDisplay" readonly value="0">
+                        </div>
+                        
+                        <div class="calculator-buttons">
+                            <button class="calc-btn clear-all" onclick="clearAll()">AC</button>
+                            <button class="calc-btn clear" onclick="clearEntry()">CE</button>
+                            <button class="calc-btn" onclick="backspace()">⌫</button>
+                            <button class="calc-btn operator" onclick="appendOperator('/')">÷</button>
+                            
+                            <button class="calc-btn" onclick="appendNumber('7')">7</button>
+                            <button class="calc-btn" onclick="appendNumber('8')">8</button>
+                            <button class="calc-btn" onclick="appendNumber('9')">9</button>
+                            <button class="calc-btn operator" onclick="appendOperator('*')">×</button>
+                            
+                            <button class="calc-btn" onclick="appendNumber('4')">4</button>
+                            <button class="calc-btn" onclick="appendNumber('5')">5</button>
+                            <button class="calc-btn" onclick="appendNumber('6')">6</button>
+                            <button class="calc-btn operator" onclick="appendOperator('-')">−</button>
+                            
+                            <button class="calc-btn" onclick="appendNumber('1')">1</button>
+                            <button class="calc-btn" onclick="appendNumber('2')">2</button>
+                            <button class="calc-btn" onclick="appendNumber('3')">3</button>
+                            <button class="calc-btn operator" onclick="appendOperator('+')">+</button>
+                            
+                            <button class="calc-btn" onclick="toggleSign()">±</button>
+                            <button class="calc-btn" onclick="appendNumber('0')">0</button>
+                            <button class="calc-btn" onclick="appendDecimal()">.</button>
+                            <button class="calc-btn equals" onclick="calculate()">=</button>
+                        </div>
+                    </div>
+                    
+                    <div class="calculator-features">
+                        <h3><i class="fas fa-cogs"></i> Additional Features</h3>
+                        
+                        <div class="feature-buttons">
+                            <button class="feature-btn" onclick="calculateSquare()">
+                                <i class="fas fa-superscript"></i> x²
+                            </button>
+                            <button class="feature-btn" onclick="calculateSquareRoot()">
+                                <i class="fas fa-square-root-alt"></i> √
+                            </button>
+                            <button class="feature-btn" onclick="calculatePercentage()">
+                                <i class="fas fa-percentage"></i> %
+                            </button>
+        
+                        </div>
+                        
+                
+                        
+                    </div>
+                </div>
+                
+                
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>DHAKA BANK PLC - IT DIVISION © 2026. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Check authentication for calculator page
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentUser = JSON.parse(sessionStorage.getItem('currentUser'));
+            if (!currentUser) {
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            // Update logout button text
+            document.getElementById('logoutText').textContent = `Logout (${currentUser.name})`;
+            
+            // Initialize calculator
+            initCalculator();
+        });
+        
+        // Calculator state
+        let display = document.getElementById('calcDisplay');
+        let currentInput = '0';
+        let previousInput = '';
+        let operator = '';
+        let resetDisplay = false;
+        let memory = 0;
+        let memoryUsed = false;
+        let history = [];
+        let lastCalculation = '';
+        
+        // Initialize calculator
+        function initCalculator() {
+            updateDisplay();
+            loadHistory();
+            updateMemoryIndicator();
+            
+            // Focus on display for keyboard input
+            display.focus();
+        }
+        
+        // Update display
+        function updateDisplay() {
+            display.value = currentInput;
+            updateMemoryIndicator();
+        }
+        
+        // Append number
+        function appendNumber(num) {
+            if (resetDisplay) {
+                currentInput = num;
+                resetDisplay = false;
+            } else {
+                currentInput = currentInput === '0' ? num : currentInput + num;
+            }
+            updateDisplay();
+        }
+        
+        // Append operator
+        function appendOperator(op) {
+            if (operator && !resetDisplay && previousInput) {
+                calculate();
+            }
+            previousInput = currentInput;
+            operator = op;
+            resetDisplay = true;
+        }
+        
+        // Append decimal point
+        function appendDecimal() {
+            if (resetDisplay) {
+                currentInput = '0.';
+                resetDisplay = false;
+            } else if (!currentInput.includes('.')) {
+                currentInput += '.';
+            }
+            updateDisplay();
+        }
+        
+        // Toggle sign (positive/negative)
+        function toggleSign() {
+            if (currentInput !== '0' && currentInput !== 'Error') {
+                if (currentInput.charAt(0) === '-') {
+                    currentInput = currentInput.substring(1);
+                } else {
+                    currentInput = '-' + currentInput;
+                }
+                updateDisplay();
+            }
+        }
+        
+        // Clear all
+        function clearAll() {
+            currentInput = '0';
+            previousInput = '';
+            operator = '';
+            resetDisplay = false;
+            updateDisplay();
+        }
+        
+        // Clear entry (current input)
+        function clearEntry() {
+            currentInput = '0';
+            updateDisplay();
+        }
+        
+        // Backspace (remove last character)
+        function backspace() {
+            if (currentInput.length > 1) {
+                currentInput = currentInput.slice(0, -1);
+            } else {
+                currentInput = '0';
+            }
+            updateDisplay();
+        }
+        
+        // Calculate result
+        function calculate() {
+            if (!operator || resetDisplay) return;
+            
+            let result;
+            const prev = parseFloat(previousInput);
+            const current = parseFloat(currentInput);
+            
+            // Check for invalid numbers
+            if (isNaN(prev) || isNaN(current)) {
+                currentInput = 'Error';
+                updateDisplay();
+                return;
+            }
+            
+            switch (operator) {
+                case '+':
+                    result = prev + current;
+                    break;
+                case '-':
+                    result = prev - current;
+                    break;
+                case '*':
+                    result = prev * current;
+                    break;
+                case '/':
+                    if (current === 0) {
+                        result = 'Error: Div by 0';
+                    } else {
+                        result = prev / current;
+                    }
+                    break;
+                default:
+                    return;
+            }
+            
+            // Format result to avoid floating point precision issues
+            if (typeof result === 'number') {
+                // Round to 10 decimal places to avoid floating point errors
+                result = Math.round(result * 10000000000) / 10000000000;
+                
+                // Remove trailing zeros after decimal
+                result = result.toString();
+                if (result.includes('.')) {
+                    result = result.replace(/(\.\d*?[1-9])0+$/, '$1').replace(/\.$/, '');
+                }
+            }
+            
+            // Add to history
+            const historyEntry = `${previousInput} ${operator} ${currentInput} = ${result}`;
+            addToHistory(historyEntry);
+            lastCalculation = historyEntry;
+            
+            currentInput = result.toString();
+            operator = '';
+            previousInput = '';
+            resetDisplay = true;
+            updateDisplay();
+        }
+        
+        // Percentage calculation
+        function calculatePercentage() {
+            const num = parseFloat(currentInput);
+            if (isNaN(num)) return;
+            
+            let result;
+            if (operator && previousInput) {
+                // If we have an operator and previous input, calculate percentage of previous
+                const prev = parseFloat(previousInput);
+                switch (operator) {
+                    case '+':
+                        result = prev + (prev * num / 100);
+                        break;
+                    case '-':
+                        result = prev - (prev * num / 100);
+                        break;
+                    case '*':
+                        result = prev * (num / 100);
+                        break;
+                    case '/':
+                        result = prev / (num / 100);
+                        break;
+                    default:
+                        result = num / 100;
+                }
+            } else {
+                result = num / 100;
+            }
+            
+            // Format result
+            result = Math.round(result * 10000000000) / 10000000000;
+            result = result.toString();
+            if (result.includes('.')) {
+                result = result.replace(/(\.\d*?[1-9])0+$/, '$1').replace(/\.$/, '');
+            }
+            
+            addToHistory(`${currentInput}% = ${result}`);
+            currentInput = result.toString();
+            resetDisplay = true;
+            updateDisplay();
+        }
+        
+        // Additional mathematical functions
+        function calculateSquare() {
+            const num = parseFloat(currentInput);
+            if (isNaN(num)) return;
+            
+            const result = num * num;
+            addToHistory(`${num}² = ${result}`);
+            currentInput = result.toString();
+            resetDisplay = true;
+            updateDisplay();
+        }
+        
+        function calculateSquareRoot() {
+            const num = parseFloat(currentInput);
+            if (isNaN(num)) return;
+            
+            if (num < 0) {
+                currentInput = 'Error';
+            } else {
+                const result = Math.sqrt(num);
+                addToHistory(`√${num} = ${result}`);
+                currentInput = result.toString();
+            }
+            resetDisplay = true;
+            updateDisplay();
+        }
+        
+        function calculateInverse() {
+            const num = parseFloat(currentInput);
+            if (isNaN(num)) return;
+            
+            if (num === 0) {
+                currentInput = 'Error: Div by 0';
+            } else {
+                const result = 1 / num;
+                addToHistory(`1/${num} = ${result}`);
+                currentInput = result.toString();
+            }
+            resetDisplay = true;
+            updateDisplay();
+        }
+        
+        // Memory functions
+        function memoryClear() {
+            memory = 0;
+            memoryUsed = false;
+            updateMemoryIndicator();
+            addToHistory('Memory cleared');
+        }
+        
+        function memoryRecall() {
+            if (memoryUsed) {
+                currentInput = memory.toString();
+                updateDisplay();
+                addToHistory(`Memory recall: ${memory}`);
+            }
+        }
+        
+        function memoryAdd() {
+            const num = parseFloat(currentInput);
+            if (!isNaN(num)) {
+                memory += num;
+                memoryUsed = true;
+                updateMemoryIndicator();
+                addToHistory(`Memory + ${num} = ${memory}`);
+            }
+        }
+        
+        function memorySubtract() {
+            const num = parseFloat(currentInput);
+            if (!isNaN(num)) {
+                memory -= num;
+                memoryUsed = true;
+                updateMemoryIndicator();
+                addToHistory(`Memory - ${num} = ${memory}`);
+            }
+        }
+        
+        function memoryStore() {
+            const num = parseFloat(currentInput);
+            if (!isNaN(num)) {
+                memory = num;
+                memoryUsed = true;
+                updateMemoryIndicator();
+                addToHistory(`Memory store: ${memory}`);
+            }
+        }
+        
+        function updateMemoryIndicator() {
+            const indicator = document.getElementById('memoryIndicator');
+            if (memoryUsed) {
+                indicator.textContent = `M: ${memory}`;
+                indicator.style.color = '#28a745';
+                indicator.style.fontWeight = 'bold';
+            } else {
+                indicator.textContent = 'M: Empty';
+                indicator.style.color = '#666';
+                indicator.style.fontWeight = 'normal';
+            }
+        }
+        
+        // History functions
+        function addToHistory(calculation) {
+            history.unshift({
+                id: Date.now(),
+                calculation: calculation,
+                time: new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})
+            });
+            
+            // Keep only last 10 items
+            if (history.length > 10) {
+                history.pop();
+            }
+            
+            updateHistoryDisplay();
+            saveHistory();
+        }
+        
+        function updateHistoryDisplay() {
+            const historyList = document.getElementById('calcHistory');
+            if (history.length === 0) {
+                historyList.innerHTML = '<div class="history-item" style="text-align: center; color: #666; font-style: italic;">No calculations yet</div>';
+                return;
+            }
+            
+            historyList.innerHTML = history.map(item => `
+                <div class="history-item">
+                    <div class="history-calculation">${item.calculation}</div>
+                    <div class="history-time">${item.time}</div>
+                </div>
+            `).join('');
+        }
+        
+        function clearHistory() {
+            if (history.length > 0) {
+                if (confirm('Are you sure you want to clear all calculation history?')) {
+                    history = [];
+                    updateHistoryDisplay();
+                    localStorage.removeItem('calculatorHistory');
+                }
+            }
+        }
+        
+        function saveHistory() {
+            localStorage.setItem('calculatorHistory', JSON.stringify(history));
+        }
+        
+        function loadHistory() {
+            const savedHistory = localStorage.getItem('calculatorHistory');
+            if (savedHistory) {
+                try {
+                    history = JSON.parse(savedHistory);
+                    updateHistoryDisplay();
+                } catch (e) {
+                    console.error('Error loading history:', e);
+                    history = [];
+                }
+            }
+        }
+        
+        // Keyboard support
+        document.addEventListener('keydown', function(event) {
+            const key = event.key;
+            
+            // Prevent default for calculator keys
+            if (/[0-9+\-*/.%]/.test(key) || 
+                key === 'Enter' || 
+                key === 'Escape' || 
+                key === 'Backspace' || 
+                key === 'Delete') {
+                event.preventDefault();
+            }
+            
+            if (/[0-9]/.test(key)) {
+                appendNumber(key);
+            } else if (key === '.') {
+                appendDecimal();
+            } else if (key === '+') {
+                appendOperator('+');
+            } else if (key === '-') {
+                appendOperator('-');
+            } else if (key === '*') {
+                appendOperator('*');
+            } else if (key === '/') {
+                appendOperator('/');
+            } else if (key === '%') {
+                calculatePercentage();
+            } else if (key === 'Enter' || key === '=') {
+                calculate();
+            } else if (key === 'Escape' || key === 'Delete') {
+                clearAll();
+            } else if (key === 'Backspace') {
+                backspace();
+            } else if (key.toLowerCase() === 'c') {
+                clearEntry();
+            } else if (key.toLowerCase() === 'm') {
+                // Memory functions with Ctrl/Meta key
+                if (event.ctrlKey || event.metaKey) {
+                    if (event.shiftKey) {
+                        memoryStore();
+                    } else {
+                        memoryRecall();
+                    }
+                }
+            }
+        });
+        
+        // Button click animations
+        document.querySelectorAll('.calc-btn, .feature-btn, .memory-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 150);
+            });
+        });
+        
+        // Logout function
+        function logout() {
+            sessionStorage.removeItem('currentUser');
+            window.location.href = 'login.html';
+        }
+        
+        // Make calculator functions available globally
+        window.appendNumber = appendNumber;
+        window.appendOperator = appendOperator;
+        window.appendDecimal = appendDecimal;
+        window.toggleSign = toggleSign;
+        window.clearAll = clearAll;
+        window.clearEntry = clearEntry;
+        window.backspace = backspace;
+        window.calculate = calculate;
+        window.calculateSquare = calculateSquare;
+        window.calculateSquareRoot = calculateSquareRoot;
+        window.calculatePercentage = calculatePercentage;
+        window.calculateInverse = calculateInverse;
+        window.memoryClear = memoryClear;
+        window.memoryRecall = memoryRecall;
+        window.memoryAdd = memoryAdd;
+        window.memorySubtract = memorySubtract;
+        window.memoryStore = memoryStore;
+        window.clearHistory = clearHistory;
+        window.logout = logout;
+    </script>
+</body>
+</html>

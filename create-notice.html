@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Notice - DHAKA BANK PLC</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <h1 class="bank-title">DHAKA BANK PLC - IT DIVISION</h1>
+            <nav class="main-nav">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li class="nav-item"><a href="employee-directory.html"><i class="fas fa-address-book"></i> Employee
+                            Directory</a></li>
+                    <li class="nav-item"><a href="notice.html"><i class="fas fa-sticky-note"></i> Notice</a></li>
+                    <li class="nav-item"><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+                    <li class="nav-item login"><a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> <span
+                                id="logoutText">Logout</span></a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <div class="form-container">
+                <div class="form-header">
+                    <h2><i class="fas fa-plus-circle"></i> Create New Notice</h2>
+                    <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Home</a>
+                </div>
+
+                <div class="form-card">
+                    <form id="noticeForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="noticeTitle"><i class="fas fa-heading"></i> Notice Title *</label>
+                                <input type="text" id="noticeTitle" name="noticeTitle" required
+                                    placeholder="Enter notice title">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="noticeType"><i class="fas fa-tag"></i> Notice Type *</label>
+                                <select id="noticeType" name="noticeType" required>
+                                    <option value="">Select Type</option>
+                                    <option value="urgent">🚨 Urgent</option>
+                                    <option value="general">📢 General</option>
+                                    <option value="meeting">📅 Meeting</option>
+                                    <option value="maintenance">🔧 Maintenance</option>
+                                    <option value="holiday">🎉 Holiday</option>
+                                    <option value="training">📚 Training</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="noticeContent"><i class="fas fa-file-alt"></i> Notice Content *</label>
+                            <textarea id="noticeContent" name="noticeContent" rows="8" required
+                                placeholder="Enter notice details..."></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="effectiveDate"><i class="fas fa-calendar-alt"></i> Effective Date</label>
+                                <input type="date" id="effectiveDate" name="effectiveDate">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="expiryDate"><i class="fas fa-calendar-times"></i> Expiry Date</label>
+                                <input type="date" id="expiryDate" name="expiryDate">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="noticeFile"><i class="fas fa-paperclip"></i> Attach File (Optional)</label>
+                            <div class="file-upload">
+                                <input type="file" id="noticeFile" name="noticeFile" accept=".pdf,.doc,.docx,.jpg,.png">
+                                <div class="file-info" id="fileInfo">No file chosen</div>
+                                <button type="button" class="browse-btn"
+                                    onclick="document.getElementById('noticeFile').click()">
+                                    <i class="fas fa-folder-open"></i> Browse
+                                </button>
+                            </div>
+                            <small class="form-hint">Allowed: PDF, DOC, DOCX, JPG, PNG (Max: 5MB)</small>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="submit-btn">
+                                <i class="fas fa-paper-plane"></i> Submit for Approval
+                            </button>
+                            <button type="button" class="draft-btn" onclick="saveAsDraft()">
+                                <i class="fas fa-save"></i> Save as Draft
+                            </button>
+                            <button type="reset" class="reset-btn">
+                                <i class="fas fa-redo"></i> Reset Form
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>DHAKA BANK PLC - IT DIVISION © 2026. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <div class="modal-header success">
+                <h2><i class="fas fa-check-circle"></i> Notice Submitted</h2>
+                <button class="close-btn" onclick="closeModal('successModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h3>Notice Successfully Submitted!</h3>
+                <p id="successMessage">Your notice has been submitted for admin approval. You will be notified once it's
+                    approved.</p>
+                <div class="modal-actions">
+                    <button class="btn-primary" onclick="window.location.href='index.html'">
+                        <i class="fas fa-home"></i> Go to Home
+                    </button>
+                    <button class="btn-secondary" onclick="location.reload()">
+                        <i class="fas fa-plus"></i> Create Another
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Data Manager Script -->
+    <script src="data-manager.js"></script>
+    <script src="script.js"></script>
+    <script src="form-handler.js"></script>
+</body>
+
+<script src="data-manager.js"></script>
+<script src="form-handler.js"></script>
+</body>
+
+</html>

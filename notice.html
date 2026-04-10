@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notices - DHAKA BANK PLC</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .notice-page {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .notice-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eaeaea;
+        }
+
+        .notice-header h2 {
+            color: #003366;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0;
+        }
+
+        .notice-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .action-btn {
+            background: #003366;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        .action-btn:hover {
+            background: #00509e;
+        }
+
+        .action-btn.print {
+            background: #28a745;
+        }
+
+        .action-btn.print:hover {
+            background: #218838;
+        }
+
+        .print-btn {
+            background: #6c757d;
+            color: white;
+        }
+
+        .print-btn:hover {
+            background: #5a6268;
+        }
+
+        .notice-filters {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 20px;
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active {
+            background: #003366;
+            color: white;
+            border-color: #003366;
+        }
+
+        .filter-btn:hover:not(.active) {
+            background: #e9ecef;
+        }
+
+        .notice-container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            overflow-x: auto;
+        }
+
+        .notice-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .notice-table th {
+            background-color: #f8f9fa;
+            color: #003366;
+            text-align: left;
+            padding: 15px;
+            font-weight: 600;
+            border-bottom: 2px solid #dee2e6;
+        }
+
+        .notice-table td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            vertical-align: top;
+            color: #444;
+        }
+
+        .notice-table tr:hover {
+            background-color: #fcfcfc;
+        }
+
+        .col-date {
+            width: 120px;
+        }
+
+        .col-dept {
+            width: 150px;
+        }
+
+        .col-subject {
+            font-weight: 600;
+            color: #003366;
+        }
+
+        .col-details {
+            min-width: 300px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .col-print {
+            width: 100px;
+            text-align: center !important;
+        }
+
+        .btn-table-print {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 13px;
+            transition: background 0.3s;
+        }
+
+        .btn-table-print:hover {
+            background: #218838;
+        }
+
+
+        /* Print specific styles */
+        @media print {
+            .print-hide {
+                display: none !important;
+            }
+
+            .notice-card {
+                break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+
+            .notice-content {
+                max-height: none;
+            }
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .notice-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .notice-header {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+
+            .notice-actions {
+                width: 100%;
+                justify-content: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <h1 class="bank-title">DHAKA BANK PLC - IT DIVISION</h1>
+            <nav class="main-nav">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li class="nav-item"><a href="employee-directory.html"><i class="fas fa-address-book"></i> Employee
+                            Directory</a></li>
+                    <li class="nav-item active"><a href="notice.html"><i class="fas fa-sticky-note"></i> Notice</a></li>
+                    <li class="nav-item"><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+                    <li class="nav-item login" id="loginStatus">
+                        <a href="login.html" id="loginLink">
+                            <i class="fas fa-sign-in-alt"></i> <span id="loginText">Log In</span>
+                        </a>
+                        <div class="user-info" id="userInfo" style="display: none;">
+                            <span id="userName"></span> (<span id="userRole"></span>)
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <div class="notice-page">
+                <div class="notice-header">
+                    <h2><i class="fas fa-sticky-note"></i> All Notices</h2>
+                    <div class="notice-actions print-hide">
+                        <a href="create-notice.html" class="action-btn">
+                            <i class="fas fa-plus-circle"></i> Create Notice
+                        </a>
+                    </div>
+                </div>
+
+
+                <div class="notice-container">
+                    <table class="notice-table">
+                        <thead>
+                            <tr>
+                                <th class="col-date">Date</th>
+                                <th class="col-dept">Department</th>
+                                <th class="col-subject">Subject</th>
+                                <th class="col-details">Notice Details</th>
+                                <th class="col-print">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="noticeTableBody">
+                            <tr>
+                                <td colspan="5" style="text-align: center; padding: 40px;">
+                                    <i class="fas fa-spinner fa-spin"></i> Loading notices...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>DHAKA BANK PLC - IT DIVISION © 2026. All rights reserved.</p>
+            <p class="footer-info">Designed by Fahim <span id="footerUserInfo"></span></p>
+        </footer>
+    </div>
+
+    <!-- Notice Detail Modal -->
+    <div class="modal" id="noticeDetailModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-sticky-note"></i> Notice Details</h2>
+                <button class="close-btn" onclick="closeModal('noticeDetailModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="noticeDetailContent">
+                    <!-- Notice details will be loaded here -->
+                </div>
+                <div class="modal-actions" style="margin-top: 20px;">
+                    <button class="btn-primary" onclick="downloadNotice()">
+                        <i class="fas fa-download"></i> Download Notice
+                    </button>
+                    <button class="btn-secondary" onclick="printNotice()">
+                        <i class="fas fa-print"></i> Print Notice
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Data Manager Script -->
+    <script src="data-manager.js"></script>
+
+    <script>
+        // Sample notices data
+        let notices = [];
+        let currentFilter = 'all';
+
+        // Load notices on page load
+        document.addEventListener('DOMContentLoaded', function () {
+            updateDateTime();
+            setInterval(updateDateTime, 60000);
+            updateLoginStatus();
+            loadNotices();
+        });
+
+        function updateDateTime() {
+            const now = new Date();
+            const datetimeElements = document.querySelectorAll('.datetime');
+
+            datetimeElements.forEach(element => {
+                const formattedDate = now.getDate().toString().padStart(2, '0') + '.' +
+                    (now.getMonth() + 1).toString().padStart(2, '0') + '.' +
+                    now.getFullYear();
+                const timeString = now.toLocaleTimeString('en-US', {
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    hour12: true
+                }).toUpperCase();
+                const formattedTime = timeString.replace(':', '.').replace(' ', '');
+                const dayName = now.toLocaleDateString('en-US', { weekday: 'long' });
+
+                element.textContent = `${formattedTime} ${dayName} ${formattedDate}`;
+            });
+        }
+
+        function updateLoginStatus() {
+            const currentUser = JSON.parse(sessionStorage.getItem('currentUser'));
+            const loginText = document.getElementById('loginText');
+            const userInfo = document.getElementById('userInfo');
+            const userName = document.getElementById('userName');
+            const userRole = document.getElementById('userRole');
+            const footerUserInfo = document.getElementById('footerUserInfo');
+
+            if (currentUser) {
+                loginText.textContent = currentUser.name;
+                userName.textContent = currentUser.name;
+                userRole.textContent = currentUser.role;
+                userInfo.style.display = 'block';
+                footerUserInfo.textContent = ` | ${currentUser.name} (${currentUser.role})`;
+
+                // Update logout link
+                const loginLink = document.getElementById('loginLink');
+                if (loginLink) {
+                    loginLink.href = '#';
+                    loginLink.onclick = function () {
+                        sessionStorage.removeItem('currentUser');
+                        window.location.href = 'index.html';
+                        return false;
+                    };
+                    loginLink.innerHTML = '<i class="fas fa-sign-out-alt"></i> Logout';
+                }
+            } else {
+                loginText.textContent = 'Log In';
+                userInfo.style.display = 'none';
+                footerUserInfo.textContent = '';
+
+                const loginLink = document.getElementById('loginLink');
+                if (loginLink) {
+                    loginLink.href = 'login.html';
+                    loginLink.onclick = null;
+                    loginLink.innerHTML = '<i class="fas fa-sign-in-alt"></i> Log In';
+                }
+            }
+        }
+
+        async function loadNotices() {
+            let apiNotices = [];
+            let apiError = false;
+
+            try {
+                if (typeof DataManager !== 'undefined') {
+                    const approvedItems = await DataManager.getApprovedItems();
+                    apiNotices = (approvedItems && approvedItems.notices) ? approvedItems.notices : [];
+                }
+            } catch (err) {
+                console.error("API Error in loadNotices:", err);
+                apiError = true;
+            }
+
+            notices = apiNotices;
+            displayNotices(notices);
+
+            if (apiError && notices.length === 0) {
+                const tableBody = document.getElementById('noticeTableBody');
+                if (tableBody) {
+                    tableBody.innerHTML = `
+                        <tr>
+                            <td colspan="5" style="text-align: center; padding: 40px; color: #666;">
+                                <i class="fas fa-exclamation-circle" style="font-size: 48px; color: #adb5bd; margin-bottom: 15px;"></i>
+                                <p>Live data couldn't be loaded and no local notices found.</p>
+                            </td>
+                        </tr>
+                    `;
+                }
+            }
+        }
+
+        function displayNotices(noticesToDisplay) {
+            const tableBody = document.getElementById('noticeTableBody');
+
+            if (!tableBody) return;
+
+            if (noticesToDisplay.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="5" style="text-align: center; padding: 40px; color: #666;">
+                            <i class="fas fa-sticky-note" style="font-size: 48px; color: #adb5bd; margin-bottom: 15px;"></i>
+                            <h3>No Notices Found</h3>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tableBody.innerHTML = noticesToDisplay.map((notice, index) => {
+                const date = new Date(notice.submittedDate).toLocaleDateString();
+                const department = notice.submittedBy || 'IT Division';
+                // Show first 150 chars of details
+                const details = notice.content.length > 150 ? notice.content.substring(0, 150) + '...' : notice.content;
+
+                return `
+                    <tr>
+                        <td class="col-date">${date}</td>
+                        <td class="col-dept">${department}</td>
+                        <td class="col-subject">${notice.title}</td>
+                        <td class="col-details">${details}</td>
+                        <td class="col-print">
+                            <button class="btn-table-print" onclick="printSingleNotice('${notice.id}')">
+                                <i class="fas fa-print"></i> Print
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function toggleReadMore(noticeId) {
+            const notice = notices.find(n => n.id.toString() === noticeId.toString());
+            if (!notice) return;
+
+            const contentElement = document.getElementById(`content-${noticeId}`);
+            const button = contentElement.nextElementSibling;
+
+            if (contentElement.classList.contains('expanded')) {
+                contentElement.classList.remove('expanded');
+                contentElement.textContent = notice.content.substring(0, 200) + '...';
+                button.innerHTML = '<i class="fas fa-chevron-down"></i> Read More';
+            } else {
+                contentElement.classList.add('expanded');
+                contentElement.textContent = notice.content;
+                button.innerHTML = '<i class="fas fa-chevron-up"></i> Show Less';
+            }
+        }
+
+
+        function viewNoticeDetail(noticeId) {
+            const notice = notices.find(n => n.id.toString() === noticeId.toString());
+            if (!notice) return;
+
+            const modal = document.getElementById('noticeDetailModal');
+            const content = document.getElementById('noticeDetailContent');
+
+            // Store current notice for download/print
+            window.currentNotice = notice;
+
+            content.innerHTML = `
+                <div style="margin-bottom: 20px;">
+                    <div class="notice-badge ${notice.type}" style="display: inline-block; margin-bottom: 15px;">
+                        ${notice.type.toUpperCase()}
+                    </div>
+                    <h3 style="color: #003366; margin-bottom: 15px;">${notice.title}</h3>
+                </div>
+                
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+                    <h4 style="color: #003366; margin-bottom: 10px;">Notice Content</h4>
+                    <p style="line-height: 1.6; white-space: pre-wrap;">${notice.content}</p>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+                    <div style="background: white; padding: 15px; border-radius: 6px; border-left: 4px solid #003366;">
+                        <div style="font-size: 12px; color: #666; margin-bottom: 5px;">Posted By</div>
+                        <div style="font-weight: 500;">
+                            <i class="fas fa-user"></i> ${notice.submittedBy}
+                        </div>
+                    </div>
+                    
+                    <div style="background: white; padding: 15px; border-radius: 6px; border-left: 4px solid #28a745;">
+                        <div style="font-size: 12px; color: #666; margin-bottom: 5px;">Posted Date</div>
+                        <div style="font-weight: 500;">
+                            <i class="fas fa-calendar"></i> ${new Date(notice.submittedDate).toLocaleString()}
+                        </div>
+                    </div>
+                </div>
+                
+                ${notice.attachments ? `
+                    <div style="margin-top: 20px;">
+                        <h4 style="color: #003366; margin-bottom: 10px;">Attachments</h4>
+                        <div style="background: white; padding: 15px; border-radius: 6px; border: 1px solid #ddd;">
+                            ${notice.attachments.map(file => `
+                                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px; padding: 10px; background: #f8f9fa; border-radius: 4px;">
+                                    <i class="fas fa-paperclip"></i>
+                                    <span>${file}</span>
+                                    <button onclick="downloadAttachment('${file}')" style="margin-left: auto; background: #003366; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 12px;">
+                                        <i class="fas fa-download"></i> Download
+                                    </button>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                ` : ''}
+            `;
+
+            modal.style.display = 'flex';
+        }
+
+        function downloadNotice() {
+            if (!window.currentNotice) return;
+
+            const notice = window.currentNotice;
+            const content = `
+                DHAKA BANK PLC - IT DIVISION
+                =============================
+                
+                NOTICE
+                ======
+                
+                Title: ${notice.title}
+                Type: ${notice.type.toUpperCase()}
+                Date: ${new Date(notice.submittedDate).toLocaleDateString()}
+                Posted By: ${notice.submittedBy}
+                
+                Content:
+                --------
+                ${notice.content}
+                
+                ${notice.attachments ? `
+                Attachments:
+                ------------
+                ${notice.attachments.join(', ')}
+                ` : ''}
+                
+                ---
+                DHAKA BANK PLC - IT DIVISION
+                © ${new Date().getFullYear()}
+                Confidential - For Internal Use Only
+            `;
+
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Notice_${notice.title.replace(/\s+/g, '_')}_${new Date().getTime()}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function printNotice() {
+            if (!window.currentNotice) return;
+
+            const notice = window.currentNotice;
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(`
+                <html>
+                    <head>
+                        <title>Notice: ${notice.title}</title>
+                        <style>
+                            body { font-family: Arial, sans-serif; margin: 40px; line-height: 1.6; }
+                            h1 { color: #003366; border-bottom: 2px solid #003366; padding-bottom: 10px; }
+                            .header { text-align: center; margin-bottom: 30px; }
+                            .logo { font-size: 24px; font-weight: bold; color: #003366; }
+                            .notice-type { background: #003366; color: white; padding: 5px 15px; border-radius: 4px; display: inline-block; margin: 10px 0; }
+                            .content { background: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0; }
+                            .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 20px 0; }
+                            .meta-item { background: white; padding: 15px; border-radius: 6px; border: 1px solid #ddd; }
+                            .footer { margin-top: 30px; text-align: center; color: #666; font-size: 12px; border-top: 1px solid #ddd; padding-top: 20px; }
+                        </style>
+                    </head>
+                    <body>
+                        <div class="header">
+                            <div class="logo">DHAKA BANK PLC</div>
+                            <div style="font-size: 14px; color: #666; margin-top: 5px;">IT DIVISION</div>
+                            <h1>INTERNAL NOTICE</h1>
+                            <div style="color: #666; margin-bottom: 20px;">Printed on: ${new Date().toLocaleString()}</div>
+                        </div>
+                        
+                        <div class="notice-type">${notice.type.toUpperCase()}</div>
+                        
+                        <h2>${notice.title}</h2>
+                        
+                        <div class="content">
+                            <p style="white-space: pre-wrap;">${notice.content}</p>
+                        </div>
+                        
+                        <div class="meta">
+                            <div class="meta-item">
+                                <strong>Posted By:</strong><br>
+                                ${notice.submittedBy}
+                            </div>
+                            <div class="meta-item">
+                                <strong>Posted Date:</strong><br>
+                                ${new Date(notice.submittedDate).toLocaleString()}
+                            </div>
+                        </div>
+                        
+                        ${notice.attachments ? `
+                            <div style="margin-top: 20px;">
+                                <h3>Attachments:</h3>
+                                <div style="background: #f8f9fa; padding: 15px; border-radius: 6px;">
+                                    ${notice.attachments.map(file => `<div style="margin-bottom: 5px;">• ${file}</div>`).join('')}
+                                </div>
+                            </div>
+                        ` : ''}
+                        
+                        <div class="footer">
+                            <p>DHAKA BANK PLC - IT DIVISION © ${new Date().getFullYear()}</p>
+                            <p>Confidential - For Internal Use Only</p>
+                        </div>
+                    </body>
+                </html>
+            `);
+
+            printWindow.document.close();
+            setTimeout(() => {
+                printWindow.print();
+            }, 500);
+        }
+
+        function printSingleNotice(noticeId) {
+            const notice = notices.find(n => n.id.toString() === noticeId.toString());
+            if (!notice) return;
+
+            window.currentNotice = notice;
+            printNotice();
+        }
+
+        function downloadSingleNotice(noticeId) {
+            const notice = notices.find(n => n.id.toString() === noticeId.toString());
+            if (!notice) return;
+
+            window.currentNotice = notice;
+            downloadNotice();
+        }
+
+        function downloadAttachment(filename) {
+            // In a real application, this would download the actual file
+            alert(`Downloading ${filename}\n\n(In a real application, this would download the actual file from the server)`);
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Make functions available globally
+        window.toggleReadMore = toggleReadMore;
+        window.viewNoticeDetail = viewNoticeDetail;
+        window.downloadNotice = downloadNotice;
+        window.printNotice = printNotice;
+        window.printSingleNotice = printSingleNotice;
+        window.downloadSingleNotice = downloadSingleNotice;
+        window.downloadAttachment = downloadAttachment;
+        window.closeModal = closeModal;
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knowledge Sharing - DHAKA BANK PLC</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .knowledge-page {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .knowledge-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eaeaea;
+        }
+
+        .knowledge-header h2 {
+            color: #003366;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0;
+        }
+
+        .knowledge-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .action-btn {
+            background: #003366;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        .action-btn:hover {
+            background: #00509e;
+        }
+
+        .knowledge-container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            overflow-x: auto;
+        }
+
+        .knowledge-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .knowledge-table th {
+            background-color: #f8f9fa;
+            color: #003366;
+            text-align: left;
+            padding: 15px;
+            font-weight: 600;
+            border-bottom: 2px solid #dee2e6;
+        }
+
+        .knowledge-table td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            vertical-align: top;
+            color: #444;
+        }
+
+        .knowledge-table tr:hover {
+            background-color: #fcfcfc;
+        }
+
+        .col-date {
+            width: 120px;
+        }
+
+        .col-category {
+            width: 150px;
+        }
+
+        .col-title {
+            font-weight: 600;
+            color: #003366;
+            cursor: pointer;
+        }
+
+        .col-title:hover {
+            text-decoration: underline;
+        }
+
+        .col-summary {
+            min-width: 300px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .col-stats {
+            width: 120px;
+            white-space: nowrap;
+        }
+
+        .post-stats-inline {
+            display: flex;
+            gap: 15px;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .category-badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            text-transform: capitalize;
+            background: #e9ecef;
+            color: #495057;
+        }
+
+        .category-security {
+            background: #ffe3e3;
+            color: #e03131;
+        }
+
+        .category-development {
+            background: #e7f5ff;
+            color: #1971c2;
+        }
+
+        .category-networking {
+            background: #f3f0ff;
+            color: #6741d9;
+        }
+
+        .category-database {
+            background: #e3fafc;
+            color: #0c8599;
+        }
+
+        .category-best-practices {
+            background: #ebfbee;
+            color: #2b8a3e;
+        }
+
+        @media (max-width: 768px) {
+            .knowledge-header {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <h1 class="bank-title">DHAKA BANK PLC - IT DIVISION</h1>
+            <nav class="main-nav">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li class="nav-item"><a href="employee-directory.html"><i class="fas fa-address-book"></i> Employee
+                            Directory</a></li>
+                    <li class="nav-item"><a href="notice.html"><i class="fas fa-sticky-note"></i> Notice</a></li>
+                    <li class="nav-item"><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+                    <li class="nav-item login" id="loginStatus">
+                        <a href="login.html" id="loginLink">
+                            <i class="fas fa-sign-in-alt"></i> <span id="loginText">Log In</span>
+                        </a>
+                        <div class="user-info" id="userInfo" style="display: none;">
+                            <span id="userName"></span> (<span id="userRole"></span>)
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <div class="knowledge-page">
+                <div class="knowledge-header">
+                    <h2><i class="fas fa-share-alt"></i> Knowledge Sharing</h2>
+                    <div class="knowledge-actions">
+                        <a href="create-knowledge.html" class="action-btn">
+                            <i class="fas fa-plus-circle"></i> Share Knowledge
+                        </a>
+                    </div>
+                </div>
+
+                <div class="knowledge-container">
+                    <table class="knowledge-table">
+                        <thead>
+                            <tr>
+                                <th class="col-date">Date</th>
+                                <th class="col-category">Category</th>
+                                <th class="col-title">Title</th>
+                                <th class="col-summary">Summary</th>
+                                <th class="col-stats">Stats</th>
+                            </tr>
+                        </thead>
+                        <tbody id="knowledgeTableBody">
+                            <tr>
+                                <td colspan="5" style="text-align: center; padding: 40px;">
+                                    <i class="fas fa-spinner fa-spin"></i> Loading posts...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>DHAKA BANK PLC - IT DIVISION © 2026. All rights reserved.</p>
+            <p class="footer-info">Designed by Fahim <span id="footerUserInfo"></span></p>
+        </footer>
+    </div>
+
+    <!-- Post Detail Modal -->
+    <div class="modal" id="postDetailModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-file-alt"></i> Post Details</h2>
+                <button class="close-btn" onclick="closeModal('postDetailModal')">&times;</button>
+            </div>
+            <div class="modal-body" id="postDetailContent">
+                <!-- Content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Data Manager Script -->
+    <script src="data-manager.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            updateLoginStatus();
+            loadKnowledgePosts();
+        });
+
+        function updateLoginStatus() {
+            const currentUser = JSON.parse(sessionStorage.getItem('currentUser'));
+            const loginText = document.getElementById('loginText');
+            const userInfo = document.getElementById('userInfo');
+            const userName = document.getElementById('userName');
+            const userRole = document.getElementById('userRole');
+            const footerUserInfo = document.getElementById('footerUserInfo');
+
+            if (currentUser) {
+                loginText.textContent = currentUser.name;
+                userName.textContent = currentUser.name;
+                userRole.textContent = currentUser.role;
+                userInfo.style.display = 'block';
+                footerUserInfo.textContent = ` | ${currentUser.name} (${currentUser.role})`;
+
+                const loginLink = document.getElementById('loginLink');
+                if (loginLink) {
+                    loginLink.href = '#';
+                    loginLink.onclick = function () {
+                        sessionStorage.removeItem('currentUser');
+                        window.location.href = 'index.html';
+                        return false;
+                    };
+                    loginLink.innerHTML = '<i class="fas fa-sign-out-alt"></i> Logout';
+                }
+            } else {
+                loginText.textContent = 'Log In';
+                userInfo.style.display = 'none';
+                footerUserInfo.textContent = '';
+                const loginLink = document.getElementById('loginLink');
+                if (loginLink) {
+                    loginLink.href = 'login.html';
+                    loginLink.onclick = null;
+                    loginLink.innerHTML = '<i class="fas fa-sign-in-alt"></i> Log In';
+                }
+            }
+        }
+
+        async function loadKnowledgePosts() {
+            let apiPosts = [];
+            let apiError = false;
+
+            try {
+                if (typeof DataManager !== 'undefined') {
+                    const approvedItems = await DataManager.getApprovedItems();
+                    apiPosts = (approvedItems && approvedItems.knowledge) ? approvedItems.knowledge : [];
+                }
+            } catch (err) {
+                console.error("API Error in loadKnowledgePosts:", err);
+                apiError = true;
+            }
+
+            const posts = apiPosts;
+            displayPosts(posts);
+
+            if (apiError && posts.length === 0) {
+                const tableBody = document.getElementById('knowledgeTableBody');
+                if (tableBody) {
+                    tableBody.innerHTML = `
+                        <tr>
+                            <td colspan="5" style="text-align: center; padding: 40px; color: #666;">
+                                <i class="fas fa-exclamation-circle" style="font-size: 48px; color: #adb5bd; margin-bottom: 15px;"></i>
+                                <p>Live data couldn't be loaded and no local posts found.</p>
+                            </td>
+                        </tr>
+                    `;
+                }
+            }
+        }
+
+        function displayPosts(posts) {
+            const tableBody = document.getElementById('knowledgeTableBody');
+            if (posts.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="5" style="text-align: center; padding: 40px;">No posts available.</td></tr>';
+                return;
+            }
+
+            tableBody.innerHTML = posts.map(post => {
+                const date = new Date(post.approvalDate || post.submittedDate).toLocaleDateString();
+                const summary = post.content.length > 150 ? post.content.substring(0, 150) + '...' : post.content;
+                const categoryClass = post.category ? `category-${post.category}` : '';
+
+                return `
+                    <tr>
+                        <td class="col-date">${date}</td>
+                        <td class="col-category">
+                            <span class="category-badge ${categoryClass}">${post.category || 'General'}</span>
+                        </td>
+                        <td class="col-title" onclick="viewPostDetail('${post.id}')">${post.title}</td>
+                        <td class="col-summary">${summary}</td>
+                        <td class="col-stats">
+                            <div class="post-stats-inline">
+                                <span><i class="far fa-thumbs-up"></i> ${post.likes || 0}</span>
+                                <span><i class="far fa-comment"></i> ${post.comments ? post.comments.length : 0}</span>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        async function viewPostDetail(postId) {
+            let posts = [];
+            try {
+                const approvedItems = await DataManager.getApprovedItems();
+                posts = approvedItems.knowledge || [];
+            } catch (err) {
+                console.error("Error fetching live posts for detail:", err);
+            }
+
+            // Fallback dummy data for lookup
+            const dummyPosts = [
+                { id: 3001, title: "Best Practices for Database Security", content: "Database security is paramount in Dhaka Bank. Key practices include regular audits, principle of least privilege, and robust encryption for data at rest and in transit.", category: "security", submittedBy: "IT Admin", submittedDate: new Date().toISOString(), likes: 12, comments: [1, 2, 3] },
+                { id: 3002, title: "Modern Web Frameworks Overview", content: "An introduction to React, Vue, and Angular. We explore how these frameworks can improve our internal development efficiency.", category: "development", submittedBy: "IT Team", submittedDate: new Date().toISOString(), likes: 8, comments: [1, 2] },
+                { id: 3003, title: "Network Troubleshooting 101", content: "A guide to common network issues encountered in the bank and how to resolve them quickly.", category: "networking", submittedBy: "Network Support", submittedDate: new Date().toISOString(), likes: 15, comments: [1, 2, 3, 4] }
+            ];
+
+            const post = [...posts, ...dummyPosts].find(p => p.id.toString() === postId.toString());
+            if (!post) return;
+
+            const content = document.getElementById('postDetailContent');
+            content.innerHTML = `
+                <div style="margin-bottom: 20px;">
+                    <span class="category-badge category-${post.category}" style="display: inline-block; margin-bottom: 10px;">${post.category.toUpperCase()}</span>
+                    <h3 style="color: #003366; margin-bottom: 10px;">${post.title}</h3>
+                    <div style="font-size: 13px; color: #666;">
+                        <span>By ${post.submittedBy}</span> | 
+                        <span>${new Date(post.approvalDate || post.submittedDate).toLocaleString()}</span>
+                    </div>
+                </div>
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; line-height: 1.6; white-space: pre-wrap;">${post.content}</div>
+                <div style="margin-top: 20px; display: flex; gap: 20px;">
+                    <span><i class="fas fa-thumbs-up"></i> ${post.likes || 0} Likes</span>
+                    <span><i class="fas fa-comment"></i> ${post.comments ? post.comments.length : 0} Comments</span>
+                </div>
+            `;
+
+            document.getElementById('postDetailModal').style.display = 'flex';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        window.onclick = function (event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+
+</html>

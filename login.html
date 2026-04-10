@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - DHAKA BANK PLC</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .login-page {
+            background: linear-gradient(135deg, #003366 0%, #00509e 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 500px;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .login-header {
+            background: #003366;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .login-header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .login-header h2 {
+            margin: 10px 0 0;
+            font-size: 18px;
+            font-weight: 400;
+            opacity: 0.9;
+        }
+
+        .login-card {
+            padding: 40px;
+        }
+
+        .login-icon {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .login-icon i {
+            font-size: 60px;
+            color: #003366;
+        }
+
+        .login-card h2 {
+            text-align: center;
+            color: #003366;
+            margin-bottom: 30px;
+            font-size: 24px;
+        }
+
+        .login-form .form-group {
+            margin-bottom: 25px;
+        }
+
+        .login-form label {
+            display: block;
+            margin-bottom: 8px;
+            color: #003366;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .login-form input {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e1e5eb;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .login-form input:focus {
+            border-color: #003366;
+            outline: none;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: #003366;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+
+        .login-btn:hover {
+            background: #00509e;
+        }
+
+        .login-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .login-links a {
+            color: #003366;
+            text-decoration: none;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .login-links a:hover {
+            text-decoration: underline;
+        }
+
+        .demo-credentials {
+            margin-top: 40px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border: 1px solid #eaeaea;
+        }
+
+        .demo-credentials h4 {
+            color: #003366;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .credential-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+        }
+
+        .credential-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #eaeaea;
+        }
+
+        .credential-card h5 {
+            color: #003366;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 14px;
+        }
+
+        .credential-card p {
+            margin: 5px 0;
+            font-size: 13px;
+        }
+
+        .credential-card.admin {
+            border: 2px solid #28a745;
+            background: #f8fff9;
+        }
+
+        .login-footer {
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+            color: #666;
+            font-size: 14px;
+            border-top: 1px solid #eaeaea;
+        }
+
+        @media (max-width: 576px) {
+            .login-container {
+                margin: 10px;
+            }
+
+            .login-card {
+                padding: 25px;
+            }
+
+            .credential-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body class="login-page">
+    <div class="login-container">
+        <div class="login-header">
+            <h1>DHAKA BANK PLC</h1>
+            <h2>IT DIVISION INTERNAL PORTAL</h2>
+        </div>
+
+        <div class="login-card">
+            <div class="login-icon">
+                <i class="fas fa-lock"></i>
+            </div>
+
+            <h2>User Login</h2>
+
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="userID"><i class="fas fa-user"></i> User ID</label>
+                    <input type="text" id="userID" name="userID" required placeholder="Enter your user ID">
+                </div>
+
+                <div class="form-group">
+                    <label for="password"><i class="fas fa-key"></i> Password</label>
+                    <input type="password" id="password" name="password" required placeholder="Enter your password">
+                </div>
+
+                <button type="submit" class="login-btn">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+
+                <div class="login-links">
+                    <a href="index.html"><i class="fas fa-home"></i> Back to Home</a>
+                    <a href="#" onclick="showForgotPassword()"><i class="fas fa-question-circle"></i> Forgot
+                        Password?</a>
+                </div>
+            </form>
+
+            <div class="demo-credentials">
+                <h4><i class="fas fa-info-circle"></i> Demo Credentials</h4>
+                <div class="credential-cards">
+                    <div class="credential-card">
+                        <h5><i class="fas fa-user"></i> Regular Users</h5>
+                        <p><strong>ID:</strong> emp001</p>
+                        <p><strong>Pass:</strong> emp123</p>
+                        <p><strong>Role:</strong> Employee</p>
+                    </div>
+                    <div class="credential-card">
+                        <h5><i class="fas fa-user-tie"></i> IT Staff</h5>
+                        <p><strong>ID:</strong> it002</p>
+                        <p><strong>Pass:</strong> it456</p>
+                        <p><strong>Role:</strong> IT Staff</p>
+                    </div>
+                    <div class="credential-card admin">
+                        <h5><i class="fas fa-user-shield"></i> Admin</h5>
+                        <p><strong>ID:</strong> admin001</p>
+                        <p><strong>Pass:</strong> admin@2026</p>
+                        <p><strong>Role:</strong> Administrator</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="login-footer">
+            <p>DHAKA BANK PLC - IT DIVISION © 2026</p>
+        </div>
+    </div>
+
+    <!-- Forgot Password Modal -->
+    <div class="modal" id="forgotPasswordModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-key"></i> Password Recovery</h2>
+                <button class="close-btn" onclick="closeModal('forgotPasswordModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Please contact IT Helpdesk for password recovery:</p>
+                <div class="contact-info">
+                    <p><i class="fas fa-phone"></i> +880-2-9560180</p>
+                    <p><i class="fas fa-envelope"></i> ithelp@dhakabank.com</p>
+                </div>
+                <button class="btn-secondary" onclick="closeModal('forgotPasswordModal')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Predefined users
+        const users = [
+            { id: 'emp001', name: 'John Smith', password: 'emp123', role: 'Employee', department: 'IT', isAdmin: false },
+            { id: 'it002', name: 'Sarah Johnson', password: 'it456', role: 'IT Staff', department: 'IT', isAdmin: false },
+            { id: 'mgr003', name: 'Michael Brown', password: 'mgr789', role: 'IT Manager', department: 'IT', isAdmin: false },
+            { id: 'admin001', name: 'Admin User', password: 'admin@2026', role: 'Administrator', department: 'Management', isAdmin: true },
+            { id: 'superadmin', name: 'Super Admin', password: 'super@2026', role: 'Super Administrator', department: 'Management', isAdmin: true }
+        ];
+
+        // Check if already logged in
+        function checkLoginStatus() {
+            const currentUser = sessionStorage.getItem('currentUser');
+            if (currentUser) {
+                window.location.href = 'index.html';
+            }
+        }
+
+        // Handle login form submission
+        document.getElementById('loginForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const userId = document.getElementById('userID').value.trim();
+            const password = document.getElementById('password').value;
+
+            const user = users.find(u => u.id === userId && u.password === password);
+
+            if (user) {
+                // Save user data to session storage
+                const userData = {
+                    id: user.id,
+                    name: user.name,
+                    role: user.role,
+                    department: user.department,
+                    isAdmin: user.isAdmin
+                };
+
+                sessionStorage.setItem('currentUser', JSON.stringify(userData));
+
+                // Show success message
+                alert(`Welcome ${user.name}! (${user.role})`);
+
+                // Redirect to home page
+                window.location.href = 'index.html';
+            } else {
+                alert('Invalid credentials. Please use demo credentials provided.');
+            }
+        });
+
+        // Show forgot password modal
+        function showForgotPassword() {
+            document.getElementById('forgotPasswordModal').style.display = 'flex';
+        }
+
+        // Close modal
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Check login status on page load
+        window.onload = checkLoginStatus;
+
+        // Make functions available globally
+        window.showForgotPassword = showForgotPassword;
+        window.closeModal = closeModal;
+    </script>
+
+    <script src="login.js"></script>
+</body>
+
+</html>

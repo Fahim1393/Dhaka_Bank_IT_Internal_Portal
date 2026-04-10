@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Achievement - DHAKA BANK PLC</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <h1 class="bank-title">DHAKA BANK PLC - IT DIVISION</h1>
+            <nav class="main-nav">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li class="nav-item"><a href="employee-directory.html"><i class="fas fa-address-book"></i> Employee
+                            Directory</a></li>
+                    <li class="nav-item"><a href="notice.html"><i class="fas fa-sticky-note"></i> Notice</a></li>
+                    <li class="nav-item"><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+                    <li class="nav-item login"><a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> <span
+                                id="logoutText">Logout</span></a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <div class="form-container">
+                <div class="form-header">
+                    <h2><i class="fas fa-star"></i> Share Achievement</h2>
+                    <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Home</a>
+                </div>
+
+                <div class="form-card">
+                    <form id="achievementForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="achievementTitle"><i class="fas fa-trophy"></i> Achievement Title *</label>
+                                <input type="text" id="achievementTitle" name="achievementTitle" required
+                                    placeholder="Enter achievement title">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="achievementType"><i class="fas fa-tag"></i> Achievement Type *</label>
+                                <select id="achievementType" name="achievementType" required>
+                                    <option value="">Select Type</option>
+                                    <option value="award">🏆 Award</option>
+                                    <option value="completion">✅ Project Completion</option>
+                                    <option value="innovation">💡 Innovation</option>
+                                    <option value="recognition">⭐ Recognition</option>
+                                    <option value="milestone">🎯 Milestone</option>
+                                    <option value="certification">📜 Certification</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="achievementDescription"><i class="fas fa-file-alt"></i> Achievement Description
+                                *</label>
+                            <textarea id="achievementDescription" name="achievementDescription" rows="6" required
+                                placeholder="Describe the achievement in detail..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fas fa-images"></i> Media Upload</label>
+                            <div class="media-upload">
+                                <div class="upload-options">
+                                    <div class="upload-option" onclick="document.getElementById('imageUpload').click()">
+                                        <i class="fas fa-image"></i>
+                                        <span>Upload Image</span>
+                                    </div>
+                                </div>
+
+                                <input type="file" id="imageUpload" accept="image/*" style="display: none;"
+                                    onchange="handleImageUpload(event)">
+
+                                <div class="media-preview" id="mediaPreview">
+                                    <div class="preview-placeholder">
+                                        <i class="fas fa-cloud-upload-alt"></i>
+                                        <p>Upload your achievement image here</p>
+                                        <small>Max file size: 10MB</small>
+                                    </div>
+                                </div>
+
+                                <div class="uploaded-files" id="uploadedFiles"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fas fa-share-alt"></i> Share With</label>
+                            <div class="share-options">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="shareWith" value="all" checked>
+                                    <i class="fas fa-users"></i> All Employees
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="shareWith" value="it-department">
+                                    <i class="fas fa-laptop-code"></i> IT Department
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="featureOnHomepage">
+                                <i class="fas fa-home"></i> Feature on Homepage
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="sendNotification">
+                                <i class="fas fa-bell"></i> Send Notification
+                            </label>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="submit-btn">
+                                <i class="fas fa-paper-plane"></i> Submit for Approval
+                            </button>
+                            <button type="button" class="preview-btn" onclick="previewAchievement()">
+                                <i class="fas fa-eye"></i> Preview
+                            </button>
+                            <button type="reset" class="reset-btn" onclick="resetForm()">
+                                <i class="fas fa-redo"></i> Reset
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>DHAKA BANK PLC - IT DIVISION © 2026. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <!-- Preview Modal -->
+    <div class="modal" id="previewModal">
+        <div class="modal-content preview-modal">
+            <div class="modal-header">
+                <h2><i class="fas fa-eye"></i> Achievement Preview</h2>
+                <button class="close-btn" onclick="closeModal('previewModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="preview-content">
+                    <div class="achievement-header">
+                        <h3 id="previewTitle"></h3>
+                        <span class="achievement-type" id="previewType"></span>
+                    </div>
+
+                    <div class="achievement-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-calendar"></i>
+                            <span id="previewDate"></span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-user"></i>
+                            <span id="previewAuthor"></span>
+                        </div>
+                    </div>
+
+                    <div class="achievement-description" id="previewDescription"></div>
+
+                    <div class="achievement-media" id="previewMedia"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <div class="modal-header success">
+                <h2><i class="fas fa-check-circle"></i> Achievement Shared!</h2>
+                <button class="close-btn" onclick="closeModal('successModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="success-icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <h3>Achievement Successfully Submitted!</h3>
+                <p id="successMessage">Your achievement has been submitted for admin approval. It will be visible once
+                    approved.</p>
+                <div class="modal-actions">
+                    <button class="btn-primary" onclick="window.location.href='index.html'">
+                        <i class="fas fa-home"></i> Go to Home
+                    </button>
+                    <button class="btn-secondary" onclick="location.reload()">
+                        <i class="fas fa-plus"></i> Share Another
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Data Manager Script -->
+    <script src="data-manager.js"></script>
+    <script src="script.js"></script>
+    <script src="form-handler.js"></script>
+</body>
+<script src="form-handler.js"></script>
+</body>
+
+</html>

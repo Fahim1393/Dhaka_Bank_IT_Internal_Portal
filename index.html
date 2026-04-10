@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INTERNAL PORTAL - DHAKA BANK PLC - IT DIVISION</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <h1 class="bank-title">DHAKA BANK PLC - IT DIVISION</h1>
+            <nav class="main-nav">
+                <ul class="nav-list">
+                    <li class="nav-item active"><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li class="nav-item"><a href="employee-directory.html"><i class="fas fa-address-book"></i> Employee
+                            Directory</a></li>
+                    <li class="nav-item"><a href="notice.html"><i class="fas fa-sticky-note"></i> Notice</a></li>
+                    <li class="nav-item"><a href="about.html"><i class="fas fa-info-circle"></i> About</a> </li>
+                    <li class="nav-item login" id="loginStatus">
+                        <a href="login.html" id="loginLink" class="logout-link">
+                            <i class="fas fa-sign-in-alt"></i> <span id="loginText">Log In</span>
+                        </a>
+                        <div class="user-info" id="userInfo" style="display: none;">
+                            <span id="userName"></span> (<span id="userRole"></span>)
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <div class="left-sidebar">
+                <div class="sidebar-section">
+                    <h3>Actions</h3>
+                    <div class="action-buttons-vertical">
+                        <a href="create-notice.html" class="action-btn-vertical"><i class="fas fa-plus-circle"></i>
+                            Create Notice</a>
+                        <a href="create-knowledge.html" class="action-btn-vertical"><i class="fas fa-file-alt"></i>
+                            Create Knowledge Post</a>
+                        <a href="create-achievement.html" class="action-btn-vertical"><i class="fas fa-star"></i> Create
+                            Achievement Post</a>
+                        <a href="approval.html" class="action-btn-vertical" id="approvalMenu" style="display: none;"><i
+                                class="fas fa-check-circle"></i> Approval</a>
+                        <a href="calculator.html" class="action-btn-vertical calculator-btn"><i
+                                class="fas fa-calculator"></i> Calculator</a>
+                        <a href="emi-calculator.html" class="action-btn-vertical emi-calculator-btn"><i
+                                class="fas fa-file-invoice-dollar"></i> EMI Calculator</a>
+                    </div>
+                </div>
+
+                <div class="sidebar-section emergency-section">
+                    <h3><i class="fas fa-exclamation-triangle"></i> Emergency IT Help</h3>
+                    <div class="emergency-cards">
+                        <a href="tel:123" class="emergency-card phone">
+                            <div class="emergency-icon"><i class="fas fa-phone-alt"></i></div>
+                            <div class="emergency-info">
+                                <span class="emergency-label">Call Now</span>
+                                <span class="emergency-value">123</span>
+                            </div>
+                        </a>
+                        <a href="mailto:ithelp@dbl.com" class="emergency-card email">
+                            <div class="emergency-icon"><i class="fas fa-envelope"></i></div>
+                            <div class="emergency-info">
+                                <span class="emergency-label">Email Support</span>
+                                <span class="emergency-value">ithelp@dbl.com</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="center-content">
+                <div class="time-search">
+                    <div class="datetime">11.12PM Saturday 12.11.2026</div>
+                    <div class="search-box">
+                        <input type="text" id="globalSearch" placeholder="Search_____">
+                        <button onclick="performSearch()"><i class="fas fa-search"></i></button>
+                    </div>
+                </div>
+
+                <div class="achievement-section">
+                    <div class="achievement-box">
+                        <h3><i class="fas fa-trophy"></i> Achievement - Image</h3>
+                        <div class="achievement-content" id="achievementImageContent">
+                            <div class="placeholder-box">
+                                <i class="fas fa-trophy fa-3x"></i>
+                                <p>Latest achievements will appear here</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="achievement-box">
+                        <h3><i class="fas fa-video"></i> achivement vlog</h3>
+                        <div class="achievement-content" id="achievementVlogContent">
+                            <div class="placeholder-box">
+                                <i class="fas fa-video fa-3x"></i>
+                                <p>Achievement vlogs will appear here</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notice Section -->
+                <div class="content-section">
+                    <div class="content-item-full">
+                        <div class="content-header">
+                            <h3><i class="fas fa-sticky-note"></i> Latest Notices</h3>
+                            <a href="notice.html" class="view-all-btn">View All</a>
+                        </div>
+                        <ul id="noticeList">
+                            <li style="text-align: center; padding: 20px; color: #999;">
+                                <i class="fas fa-spinner fa-spin"></i> Loading notices...
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+
+
+
+
+                <!-- Knowledge Sharing Post Section -->
+                <div class="content-section">
+                    <div class="content-item-full">
+                        <div class="content-header">
+                            <h3><i class="fas fa-share-alt"></i> Knowledge Sharing</h3>
+                            <a href="knowledge.html" class="view-all-btn">View All</a>
+                        </div>
+                        <ul id="knowledgePostList">
+                            <li style="text-align: center; padding: 20px; color: #999;">
+                                <i class="fas fa-spinner fa-spin"></i> Loading knowledge posts...
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>DHAKA BANK PLC - IT DIVISION © 2026. All rights reserved.</p>
+            <p class="footer-info">Designed by Fahim <span id="footerUserInfo"></span></p>
+        </footer>
+    </div>
+
+    <!-- Notice Details Modal -->
+    <div class="modal" id="noticeDetailsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-sticky-note"></i> Notice Details</h2>
+                <button class="close-btn" onclick="closeModal('noticeDetailsModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="notice-badge urgent">URGENT</div>
+                <h3 id="noticeDetailTitle">System Maintenance</h3>
+                <p id="noticeDetailContent">System maintenance scheduled for Sunday from 2 AM to 6 AM. All services will
+                    be unavailable during this period.</p>
+                <div class="notice-meta">
+                    <p><strong>Posted on:</strong> <span id="noticeDetailDate">2026-11-10</span></p>
+                    <p><strong>Posted by:</strong> <span id="noticeDetailAuthor">IT Admin</span></p>
+                    <p><strong>Notice Type:</strong> <span id="noticeDetailType">Maintenance</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Data Manager Script -->
+    <script src="data-manager.js"></script>
+
+    <script>
+        // Use the centralized initialization from script.js
+        document.addEventListener('DOMContentLoaded', function () {
+            if (typeof initializeLandingPage === 'function') {
+                initializeLandingPage();
+            }
+        });
+    </script>
+    <script src="data-manager.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

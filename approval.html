@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Approval Dashboard - DHAKA BANK PLC</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <h1 class="bank-title">DHAKA BANK PLC - IT DIVISION</h1>
+            <nav class="main-nav">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li class="nav-item"><a href="employee-directory.html"><i class="fas fa-address-book"></i> Employee
+                            Directory</a></li>
+                    <li class="nav-item"><a href="notice.html"><i class="fas fa-sticky-note"></i> Notice</a></li>
+                    <li class="nav-item"><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+                    <li class="nav-item login"><a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> <span
+                                id="logoutText">Logout</span></a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <div class="approval-dashboard">
+                <div class="dashboard-header">
+                    <h2><i class="fas fa-check-circle"></i> Admin Approval Dashboard</h2>
+                    <div class="admin-info">
+                        <span class="admin-badge"><i class="fas fa-user-shield"></i> Administrator</span>
+                        <span id="adminName"></span>
+                    </div>
+                </div>
+
+                <!-- Statistics Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card pending">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Pending Approvals</h3>
+                            <div class="stat-number" id="totalPending">0</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card notices">
+                        <div class="stat-icon">
+                            <i class="fas fa-sticky-note"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Pending Notices</h3>
+                            <div class="stat-number" id="pendingNotices">0</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card knowledge">
+                        <div class="stat-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Pending Knowledge</h3>
+                            <div class="stat-number" id="pendingKnowledge">0</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card achievements">
+                        <div class="stat-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Pending Achievements</h3>
+                            <div class="stat-number" id="pendingAchievements">0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Approval Tabs -->
+                <div class="approval-tabs">
+                    <button class="tab-btn active" onclick="showTab('notices')">
+                        <i class="fas fa-sticky-note"></i> Notices
+                        <span class="tab-badge" id="noticeBadge">0</span>
+                    </button>
+                    <button class="tab-btn" onclick="showTab('knowledge')">
+                        <i class="fas fa-file-alt"></i> Knowledge Posts
+                        <span class="tab-badge" id="knowledgeBadge">0</span>
+                    </button>
+                    <button class="tab-btn" onclick="showTab('achievements')">
+                        <i class="fas fa-trophy"></i> Achievements
+                        <span class="tab-badge" id="achievementBadge">0</span>
+                    </button>
+                    <button class="tab-btn" onclick="showTab('history')">
+                        <i class="fas fa-history"></i> Approval History
+                    </button>
+                </div>
+
+                <!-- Tab Content -->
+                <div class="tab-content active" id="noticesTab">
+                    <div class="tab-header">
+                        <h3><i class="fas fa-sticky-note"></i> Pending Notice Approvals</h3>
+                        <button class="refresh-btn" onclick="loadPendingNotices()">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                    </div>
+
+                    <div class="approval-list" id="noticesList">
+                        <!-- Notices will be loaded here -->
+                        <div class="empty-state">
+                            <i class="fas fa-clock"></i>
+                            <h3>Loading...</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="knowledgeTab">
+                    <div class="tab-header">
+                        <h3><i class="fas fa-file-alt"></i> Pending Knowledge Post Approvals</h3>
+                        <button class="refresh-btn" onclick="loadPendingKnowledge()">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                    </div>
+
+                    <div class="approval-list" id="knowledgeList">
+                        <!-- Knowledge posts will be loaded here -->
+                        <div class="empty-state">
+                            <i class="fas fa-clock"></i>
+                            <h3>Loading...</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="achievementsTab">
+                    <div class="tab-header">
+                        <h3><i class="fas fa-trophy"></i> Pending Achievement Approvals</h3>
+                        <button class="refresh-btn" onclick="loadPendingAchievements()">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                    </div>
+
+                    <div class="approval-list" id="achievementsList">
+                        <!-- Achievements will be loaded here -->
+                        <div class="empty-state">
+                            <i class="fas fa-clock"></i>
+                            <h3>Loading...</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="historyTab">
+                    <div class="tab-header">
+                        <h3><i class="fas fa-history"></i> Approval History</h3>
+                        <div class="history-filters">
+                            <select id="historyFilter" onchange="filterHistory()">
+                                <option value="all">All Items</option>
+                                <option value="approved">Approved</option>
+                                <option value="rejected">Rejected</option>
+                                <option value="notice">Notices</option>
+                                <option value="knowledge">Knowledge Posts</option>
+                                <option value="achievement">Achievements</option>
+                            </select>
+                            <input type="date" id="historyDate" onchange="filterHistory()">
+                        </div>
+                    </div>
+
+                    <div class="history-list" id="historyList">
+                        <!-- History will be loaded here -->
+                        <div class="empty-state">
+                            <i class="fas fa-clock"></i>
+                            <h3>Loading...</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>DHAKA BANK PLC - IT DIVISION © 2026. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <!-- Review Modal -->
+    <div class="modal" id="reviewModal">
+        <div class="modal-content review-modal">
+            <div class="modal-header">
+                <h2 id="reviewTitle"></h2>
+                <button class="close-btn" onclick="closeModal('reviewModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="review-content" id="reviewContent"></div>
+                <div class="review-meta" id="reviewMeta"></div>
+                <div class="review-actions">
+                    <button class="approve-btn" onclick="approveItem()">
+                        <i class="fas fa-check"></i> Approve
+                    </button>
+                    <button class="reject-btn" onclick="showRejectReason()">
+                        <i class="fas fa-times"></i> Reject
+                    </button>
+                    <button class="btn-secondary" onclick="closeModal('reviewModal')">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reject Reason Modal -->
+    <div class="modal" id="rejectModal">
+        <div class="modal-content">
+            <div class="modal-header warning">
+                <h2><i class="fas fa-times-circle"></i> Reject Item</h2>
+                <button class="close-btn" onclick="closeModal('rejectModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="rejectReason"><i class="fas fa-comment"></i> Rejection Reason *</label>
+                    <select id="rejectReason" required>
+                        <option value="">Select Reason</option>
+                        <option value="incomplete">Incomplete Information</option>
+                        <option value="inaccurate">Inaccurate Information</option>
+                        <option value="format">Incorrect Format</option>
+                        <option value="policy">Violates Company Policy</option>
+                        <option value="duplicate">Duplicate Content</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="rejectComments"><i class="fas fa-edit"></i> Additional Comments</label>
+                    <textarea id="rejectComments" rows="3" placeholder="Provide additional feedback..."></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button class="reject-confirm-btn" onclick="rejectItem()">
+                        <i class="fas fa-times"></i> Confirm Rejection
+                    </button>
+                    <button class="btn-secondary" onclick="closeModal('rejectModal')">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .review-item-title {
+            color: #003366;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .review-section h4 {
+            color: #666;
+            margin-bottom: 10px;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+
+        .review-media {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 8px;
+        }
+
+        .image-grid {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .approval-list {
+            margin-top: 20px;
+        }
+    </style>
+
+    <!-- Data Manager Script -->
+    <script src="data-manager.js"></script>
+
+    <script>
+        // Current item being reviewed
+        let currentItem = null;
+        let currentType = null;
+
+        // Check if user is admin and update UI on page load
+        document.addEventListener('DOMContentLoaded', async function () {
+            checkAdmin();
+            await loadStatistics();
+            await loadPendingNotices();
+            await loadApprovalHistory();
+
+            // Update logout button text
+            const currentUser = JSON.parse(sessionStorage.getItem('currentUser'));
+            if (currentUser) {
+                document.getElementById('logoutText').textContent = `Logout (${currentUser.name})`;
+            }
+        });
+
+        // Check if user is admin
+        function checkAdmin() {
+            const currentUser = sessionStorage.getItem('currentUser');
+            if (!currentUser) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            const user = JSON.parse(currentUser);
+            if (!user.isAdmin) {
+                alert('Access denied. Admin privileges required.');
+                window.location.href = 'index.html';
+                return;
+            }
+
+            document.getElementById('adminName').textContent = user.name;
+        }
+
+        // Load statistics
+        async function loadStatistics() {
+            let pendingItems = { notices: [], knowledge: [], achievements: [] };
+            try {
+                pendingItems = await DataManager.getPendingItems();
+            } catch (err) {
+                console.error("API Error in loadStatistics:", err);
+            }
+
+            const pendingNotices = pendingItems.notices || [];
+            const pendingKnowledge = pendingItems.knowledge || [];
+            const pendingAchievements = pendingItems.achievements || [];
+
+            const totalPending = pendingNotices.length + pendingKnowledge.length + pendingAchievements.length;
+
+            document.getElementById('totalPending').textContent = totalPending;
+            document.getElementById('pendingNotices').textContent = pendingNotices.length;
+            document.getElementById('pendingKnowledge').textContent = pendingKnowledge.length;
+            document.getElementById('pendingAchievements').textContent = pendingAchievements.length;
+
+            document.getElementById('noticeBadge').textContent = pendingNotices.length;
+            document.getElementById('knowledgeBadge').textContent = pendingKnowledge.length;
+            document.getElementById('achievementBadge').textContent = pendingAchievements.length;
+        }
+
+        // Show tab
+        async function showTab(tabName, event) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Remove active class from all buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Show selected tab
+            document.getElementById(tabName + 'Tab').classList.add('active');
+
+            // Add active class to clicked button
+            if (event && event.target) {
+                event.target.classList.add('active');
+            }
+
+            // Load content for tab
+            if (tabName === 'notices') {
+                await loadPendingNotices();
+            } else if (tabName === 'knowledge') {
+                await loadPendingKnowledge();
+            } else if (tabName === 'achievements') {
+                await loadPendingAchievements();
+            } else if (tabName === 'history') {
+                await loadApprovalHistory();
+            }
+        }
+
+        // Load pending notices
+        async function loadPendingNotices() {
+            let notices = [];
+            try {
+                const pendingItems = await DataManager.getPendingItems();
+                notices = pendingItems.notices || [];
+            } catch (err) {
+                console.error("API Error in loadPendingNotices:", err);
+            }
+
+            const list = document.getElementById('noticesList');
+
+            if (notices.length === 0) {
+                list.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-check-circle"></i>
+                        <h3>No Pending Notices</h3>
+                        <p>All notices have been approved.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            list.innerHTML = notices.map(notice => `
+                <div class="approval-item">
+                    <div class="item-header">
+                        <h4>${notice.title}</h4>
+                        <span class="item-type ${notice.type}">${notice.type}</span>
+                    </div>
+                    <div class="item-content">
+                        <p>${notice.content ? notice.content.substring(0, 150) + '...' : 'No content provided'}</p>
+                    </div>
+                    <div class="item-meta">
+                        <span><i class="fas fa-user"></i> ${notice.submittedBy || 'Unknown'}</span>
+                        <span><i class="fas fa-calendar"></i> ${notice.submittedDate ? new Date(notice.submittedDate).toLocaleDateString() : 'N/A'}</span>
+                    </div>
+                    <div class="item-actions">
+                        <button class="view-btn" onclick="reviewItem('notice', '${notice.id}')">
+                            <i class="fas fa-eye"></i> Review
+                        </button>
+                        <button class="quick-approve-btn" onclick="quickApprove('notice', '${notice.id}')">
+                            <i class="fas fa-check"></i> Quick Approve
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Load pending knowledge posts
+        async function loadPendingKnowledge() {
+            let knowledgePosts = [];
+            try {
+                const pendingItems = await DataManager.getPendingItems();
+                knowledgePosts = pendingItems.knowledge || [];
+            } catch (err) {
+                console.error("API Error in loadPendingKnowledge:", err);
+            }
+
+            const list = document.getElementById('knowledgeList');
+
+            if (knowledgePosts.length === 0) {
+                list.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-check-circle"></i>
+                        <h3>No Pending Knowledge Posts</h3>
+                        <p>All knowledge posts have been approved.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            list.innerHTML = knowledgePosts.map(post => `
+                <div class="approval-item">
+                    <div class="item-header">
+                        <h4>${post.title}</h4>
+                        <span class="item-category">${post.category}</span>
+                    </div>
+                    <div class="item-content">
+                        <p>${post.content ? post.content.substring(0, 150) + '...' : 'No content provided'}</p>
+                    </div>
+                    <div class="item-meta">
+                        <span><i class="fas fa-user"></i> ${post.submittedBy || 'Unknown'}</span>
+                        <span><i class="fas fa-calendar"></i> ${post.submittedDate ? new Date(post.submittedDate).toLocaleDateString() : 'N/A'}</span>
+                    </div>
+                    <div class="item-actions">
+                        <button class="view-btn" onclick="reviewItem('knowledge', '${post.id}')">
+                            <i class="fas fa-eye"></i> Review
+                        </button>
+                        <button class="quick-approve-btn" onclick="quickApprove('knowledge', '${post.id}')">
+                            <i class="fas fa-check"></i> Quick Approve
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Load pending achievements
+        async function loadPendingAchievements() {
+            let achievements = [];
+            try {
+                const pendingItems = await DataManager.getPendingItems();
+                achievements = pendingItems.achievements || [];
+            } catch (err) {
+                console.error("API Error in loadPendingAchievements:", err);
+            }
+
+            const list = document.getElementById('achievementsList');
+
+            if (achievements.length === 0) {
+                list.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-check-circle"></i>
+                        <h3>No Pending Achievements</h3>
+                        <p>All achievements have been approved.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            list.innerHTML = achievements.map(achievement => `
+                <div class="approval-item">
+                    <div class="item-header">
+                        <h4>${achievement.title}</h4>
+                        <span class="item-type">${achievement.type}</span>
+                    </div>
+                    <div class="item-content">
+                        <p>${achievement.description ? achievement.description.substring(0, 150) + '...' : 'No description provided'}</p>
+                    </div>
+                    <div class="item-meta">
+                        <span><i class="fas fa-user"></i> ${achievement.submittedBy || 'Unknown'}</span>
+                        <span><i class="fas fa-calendar"></i> ${achievement.submittedDate ? new Date(achievement.submittedDate).toLocaleDateString() : 'N/A'}</span>
+                    </div>
+                    <div class="item-actions">
+                        <button class="view-btn" onclick="reviewItem('achievement', '${achievement.id}')">
+                            <i class="fas fa-eye"></i> Review
+                        </button>
+                        <button class="quick-approve-btn" onclick="quickApprove('achievement', '${achievement.id}')">
+                            <i class="fas fa-check"></i> Quick Approve
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Load approval history
+        function loadApprovalHistory() {
+            const history = JSON.parse(localStorage.getItem('approvalHistory')) || [];
+            const list = document.getElementById('historyList');
+
+            if (history.length === 0) {
+                list.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-history"></i>
+                        <h3>No Approval History</h3>
+                        <p>No items have been approved or rejected yet.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // Show all history initially
+            displayHistory(history);
+        }
+
+        function displayHistory(items) {
+            const list = document.getElementById('historyList');
+            list.innerHTML = items.map(item => `
+                <div class="history-item ${item.action}">
+                    <div class="history-header">
+                        <h4>${item.title}</h4>
+                        <span class="history-status ${item.action}">
+                            <i class="fas fa-${item.action === 'approved' ? 'check' : 'times'}"></i>
+                            ${item.action.toUpperCase()}
+                        </span>
+                    </div>
+                    <div class="history-content">
+                        <p><strong>Type:</strong> ${item.itemType}</p>
+                        <p>${item.content ? item.content.substring(0, 100) + '...' : ''}</p>
+                    </div>
+                    <div class="history-meta">
+                        <span><i class="fas fa-user"></i> ${item.submittedBy}</span>
+                        <span><i class="fas fa-user-shield"></i> ${item.actionBy}</span>
+                        <span><i class="fas fa-calendar"></i> ${item.actionDate ? new Date(item.actionDate).toLocaleDateString() : 'N/A'}</span>
+                    </div>
+                    ${item.rejectionReason ? `
+                        <div class="rejection-reason">
+                            <strong>Reason:</strong> ${item.rejectionReason}
+                            ${item.rejectionComments ? `<br><strong>Comments:</strong> ${item.rejectionComments}` : ''}
+                        </div>
+                    ` : ''}
+                </div>
+            `).join('');
+        }
+
+        // Filter history
+        function filterHistory() {
+            const filter = document.getElementById('historyFilter').value;
+            const date = document.getElementById('historyDate').value;
+            const history = JSON.parse(localStorage.getItem('approvalHistory')) || [];
+
+            let filtered = history;
+
+            if (filter !== 'all') {
+                if (filter === 'approved' || filter === 'rejected') {
+                    filtered = filtered.filter(item => item.action === filter);
+                } else {
+                    filtered = filtered.filter(item => item.itemType === filter);
+                }
+            }
+
+            if (date) {
+                filtered = filtered.filter(item => {
+                    const itemDate = new Date(item.actionDate).toISOString().split('T')[0];
+                    return itemDate === date;
+                });
+            }
+
+            displayHistory(filtered);
+        }
+
+        // Review item
+        async function reviewItem(type, id) {
+            const pendingItems = await DataManager.getPendingItems();
+            let items, item;
+
+            if (type === 'notice') {
+                items = pendingItems.notices;
+                item = items.find(n => n.id.toString() === id.toString());
+            } else if (type === 'knowledge') {
+                items = pendingItems.knowledge;
+                item = items.find(k => k.id.toString() === id.toString());
+            } else if (type === 'achievement') {
+                items = pendingItems.achievements;
+                item = items.find(a => a.id.toString() === id.toString());
+            }
+
+            if (item) {
+                currentItem = item;
+                currentType = type;
+
+                document.getElementById('reviewTitle').innerHTML = `
+                    <i class="fas fa-${type === 'notice' ? 'sticky-note' : type === 'knowledge' ? 'file-alt' : 'trophy'}"></i>
+                    Review ${type.charAt(0).toUpperCase() + type.slice(1)}
+                `;
+
+                let content = '';
+                let meta = '';
+
+                if (type === 'notice') {
+                    content = `
+                        <div class="review-section">
+                            <h3 class="review-item-title">${item.title}</h3>
+                            <h4>Content:</h4>
+                            <p>${item.content || 'No content provided'}</p>
+                        </div>
+                        <div class="review-details">
+                            <p><strong>Type:</strong> ${item.type || 'Not specified'}</p>
+                            <p><strong>Effective Date:</strong> ${item.effectiveDate || 'N/A'}</p>
+                            <p><strong>Expiry Date:</strong> ${item.expiryDate || 'N/A'}</p>
+                        </div>
+                    `;
+                } else if (type === 'knowledge') {
+                    content = `
+                        <div class="review-section">
+                            <h3 class="review-item-title">${item.title}</h3>
+                            <h4>Content:</h4>
+                            <p style="white-space: pre-wrap;">${item.content || 'No content provided'}</p>
+                        </div>
+                        <div class="review-details">
+                            <p><strong>Category:</strong> ${item.category || 'Not specified'}</p>
+                            <p><strong>Visibility:</strong> ${item.visibility || 'Not specified'}</p>
+                        </div>
+                    `;
+                } else if (type === 'achievement') {
+                    const mediaHtml = item.media && item.media.length > 0 ? `
+                        <div class="review-media">
+                            <h4>Media:</h4>
+                            <div class="image-grid">
+                                ${item.media.filter(m => m.type === 'image').map(m => `<img src="${m.url}" style="width: 100px; height: 100px; object-fit: cover; border-radius: 4px;">`).join('')}
+                            </div>
+                        </div>
+                    ` : '';
+
+                    content = `
+                        <div class="review-section">
+                            <h3 class="review-item-title">${item.title}</h3>
+                            <h4>Description:</h4>
+                            <p>${item.description || 'No description provided'}</p>
+                        </div>
+                        ${mediaHtml}
+                        <div class="review-details">
+                            <p><strong>Type:</strong> ${item.type || 'Not specified'}</p>
+                        </div>
+                    `;
+                }
+
+                meta = `
+                    <p><strong>Submitted By:</strong> ${item.submittedBy || 'Unknown'}</p>
+                    <p><strong>Submitted On:</strong> ${item.submittedDate ? new Date(item.submittedDate).toLocaleString() : 'N/A'}</p>
+                `;
+
+                document.getElementById('reviewContent').innerHTML = content;
+                document.getElementById('reviewMeta').innerHTML = meta;
+
+                document.getElementById('reviewModal').style.display = 'flex';
+            }
+        }
+
+        // Quick approve
+        async function quickApprove(type, id) {
+            if (confirm('Are you sure you want to approve this item?')) {
+                await approveItemDirect(type, id);
+            }
+        }
+
+        // Approve item
+        async function approveItem() {
+            if (currentItem && currentType) {
+                await approveItemDirect(currentType, currentItem.id);
+                closeModal('reviewModal');
+            }
+        }
+
+        // Approve item directly
+        async function approveItemDirect(type, id) {
+            const success = await DataManager.approveItem(type, id);
+
+            if (success) {
+                // Reload data
+                await loadStatistics();
+                if (type === 'notice') await loadPendingNotices();
+                if (type === 'knowledge') await loadPendingKnowledge();
+                if (type === 'achievement') await loadPendingAchievements();
+                loadApprovalHistory();
+
+                alert('Item approved successfully!');
+            } else {
+                alert('Error approving item. Please try again.');
+            }
+        }
+
+        // Show reject reason modal
+        function showRejectReason() {
+            closeModal('reviewModal');
+            document.getElementById('rejectModal').style.display = 'flex';
+        }
+
+        // Reject item
+        async function rejectItem() {
+            const reason = document.getElementById('rejectReason').value;
+            const comments = document.getElementById('rejectComments').value;
+
+            if (!reason) {
+                alert('Please select a rejection reason');
+                return;
+            }
+
+            if (currentItem && currentType) {
+                await rejectItemDirect(currentType, currentItem.id, reason, comments);
+                closeModal('rejectModal');
+            }
+        }
+
+        // Reject item directly
+        async function rejectItemDirect(type, id, reason, comments) {
+            const success = await DataManager.rejectItem(type, id, reason, comments);
+
+            if (success) {
+                // Reload data
+                await loadStatistics();
+                if (type === 'notice') await loadPendingNotices();
+                if (type === 'knowledge') await loadPendingKnowledge();
+                if (type === 'achievement') await loadPendingAchievements();
+                loadApprovalHistory();
+
+                alert('Item rejected successfully!');
+            } else {
+                alert('Error rejecting item. Please try again.');
+            }
+        }
+
+        // Close modal
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Logout function
+        function logout() {
+            sessionStorage.removeItem('currentUser');
+            window.location.href = 'login.html';
+        }
+
+        // Make functions available globally
+        window.showTab = showTab;
+        window.reviewItem = reviewItem;
+        window.quickApprove = quickApprove;
+        window.approveItem = approveItem;
+        window.showRejectReason = showRejectReason;
+        window.rejectItem = rejectItem;
+        window.closeModal = closeModal;
+        window.filterHistory = filterHistory;
+        window.logout = logout;
+    </script>
+</body>
+
+</html>
